@@ -1,0 +1,9 @@
+# Ignore _worker.js directory to prevent exposing server-side code
+_worker.js
+_worker.js/**
+
+# Build artifacts that should not be uploaded as assets
+*.map
+*.log
+node_modules/
+.git/
