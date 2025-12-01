@@ -1,0 +1,662 @@
+---
+import MainLayout from '../layouts/main.astro';
+import TopBar from '../components/TopBar.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import '../styles/driving-school.css';
+---
+
+<MainLayout pageClass="faq-page">
+<style>
+.faq-page-hero {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: white;
+  padding: 100px 20px 60px;
+  text-align: center;
+  margin-top: 50px;
+}
+
+.faq-page-hero h1 {
+  font-size: 48px;
+  font-weight: 800;
+  margin-bottom: 15px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.faq-page-hero p {
+  font-size: 20px;
+  opacity: 0.95;
+}
+
+.faq-section {
+  padding: 80px 20px;
+  background: #f9f9f9;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.faq-categories {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 50px;
+  flex-wrap: wrap;
+}
+
+.category-btn {
+  padding: 12px 25px;
+  background: white;
+  border: 2px solid #e5e7eb;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  color: #6b7280;
+  transition: all 0.3s ease;
+}
+
+.category-btn:hover,
+.category-btn.active {
+  background: #dc2626;
+  color: white;
+  border-color: #dc2626;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(220, 38, 38, 0.3);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.faq-item {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.faq-item.hidden {
+  display: none;
+}
+
+.faq-item:hover {
+  box-shadow: 0 8px 25px rgba(220, 38, 38, 0.15);
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 30px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.3s ease;
+}
+
+.faq-question:hover {
+  background: #fef2f2;
+}
+
+.faq-question h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0;
+  flex: 1;
+  padding-right: 20px;
+}
+
+.faq-icon {
+  font-size: 24px;
+  color: #dc2626;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.faq-item.active .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+  padding: 0 30px;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 1000px;
+  padding: 0 30px 25px;
+}
+
+.faq-answer p {
+  color: #6b7280;
+  line-height: 1.8;
+  margin: 0;
+  font-size: 16px;
+}
+
+.faq-answer ul {
+  margin: 15px 0;
+  padding-left: 25px;
+  color: #6b7280;
+}
+
+.faq-answer li {
+  margin-bottom: 10px;
+  line-height: 1.7;
+}
+
+.faq-answer strong {
+  color: #1f2937;
+  font-weight: 700;
+}
+
+.faq-cta {
+  text-align: center;
+  margin-top: 60px;
+  padding: 50px 30px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.faq-cta h3 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1f2937;
+  margin-bottom: 15px;
+}
+
+.faq-cta p {
+  font-size: 17px;
+  color: #6b7280;
+  margin-bottom: 30px;
+}
+
+.faq-cta-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-faq {
+  padding: 16px 40px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary-faq {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: white;
+  box-shadow: 0 5px 20px rgba(220, 38, 38, 0.3);
+}
+
+.btn-primary-faq:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(220, 38, 38, 0.4);
+}
+
+.btn-secondary-faq {
+  background: white;
+  color: #dc2626;
+  border: 2px solid #dc2626;
+}
+
+.btn-secondary-faq:hover {
+  background: #dc2626;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .faq-page-hero {
+    padding: 80px 15px 40px;
+  }
+  
+  .faq-page-hero h1 {
+    font-size: 32px;
+  }
+  
+  .faq-page-hero p {
+    font-size: 16px;
+  }
+  
+  .faq-section {
+    padding: 60px 15px;
+  }
+  
+  .faq-categories {
+    gap: 10px;
+  }
+  
+  .category-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+  
+  .faq-question {
+    padding: 20px;
+  }
+  
+  .faq-question h3 {
+    font-size: 16px;
+  }
+  
+  .faq-answer {
+    padding: 0 20px;
+  }
+  
+  .faq-item.active .faq-answer {
+    padding: 0 20px 20px;
+  }
+  
+  .faq-cta {
+    padding: 40px 20px;
+  }
+  
+  .faq-cta h3 {
+    font-size: 24px;
+  }
+  
+  .faq-cta-buttons {
+    flex-direction: column;
+  }
+  
+  .btn-faq {
+    width: 100%;
+    justify-content: center;
+  }
+}
+</style>
+
+<TopBar />
+<Header />
+
+<!-- Hero -->
+<div class="faq-page-hero">
+  <h1>❓ Întrebări Frecvente (FAQ)</h1>
+  <p>Răspunsuri la cele mai comune întrebări despre permisul auto</p>
+</div>
+
+<!-- FAQ Section -->
+<section class="faq-section">
+  <div class="container">
+    <!-- Category Filters -->
+    <div class="faq-categories">
+      <button class="category-btn active" data-category="all">📋 Toate</button>
+      <button class="category-btn" data-category="general">🎯 Generale</button>
+      <button class="category-btn" data-category="inscriere">📝 Înscriere</button>
+      <button class="category-btn" data-category="cursuri">📚 Cursuri</button>
+      <button class="category-btn" data-category="examen">🎓 Examen</button>
+      <button class="category-btn" data-category="financiar">💰 Financiar</button>
+    </div>
+
+    <!-- FAQ Items -->
+    <div class="faq-list">
+      <!-- GENERALE -->
+      <div class="faq-item" data-category="general">
+        <div class="faq-question">
+          <h3>⏱️ Cât durează până obțin permisul de conducere?</h3>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p><strong>Durata totală: 2-3 luni în medie</strong></p>
+          <ul>
+            <li><strong>Școlarizare teoretică:</strong> 2-3 săptămâni (30 ore legislație)</li>
+            <li><strong>Școlarizare practică:</strong> 4-6 săptămâni (30 ore condus)</li>
+            <li><strong>Examen teoretic:</strong> Programare în 1-2 săptămâni după finalizare teorie</li>
+            <li><strong>Examen practic:</strong> Programare în 2-4 săptămâni după promovarea teoriei</li>
+          </ul>
+          <p><strong>💡 Sfat:</strong> Cu program intensiv și disponibilitate zilnică, poți finaliza în 6-8 săptămâni!</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="general">
+        <div class="faq-question">
+          <h3>👥 Pot alege instructorul meu?</h3>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p><strong>Da, absolut!</strong> La START DRIVE înțelegem că relaționarea cu instructorul este esențială pentru confortul și progresul tău.</p>
+          <ul>
+            <li>✅ Poți cunoaște toți instructorii înainte de a decide</li>
+            <li>✅ Dacă nu te simți confortabil, poți schimba instructorul oricând</li>
+            <li>✅ Avem instructori cu experiențe variate pentru orice tip de cursant</li>
+          </ul>
+          <p><strong>Instructorii noștri:</strong> Sergiu Bivol (6 ani exp.), Florin Bejinariu, Florin Tofan, Matei Radu</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="general">
+        <div class="faq-question">
+          <h3>🚗 Pe ce mașini se fac orele practice?</h3>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p><strong>Flota noastră modernă 2024:</strong></p>
+          <ul>
+            <li>🚗 <strong>Dacia Logan 2024</strong> - transmisie manuală, climatizare, ABS, ESP</li>
+            <li>🚙 <strong>Dacia Sandero Stepway 2024</strong> - vizibilitate excelentă, SUV confortabil</li>
+            <li>🚚 <strong>Camion MAN</strong> - pentru categoria C (modern, ABS, confort maxim)</li>
+            <li>🚛 <strong>TIR Volvo</strong> - pentru categoria CE (tehnologie avansată, cabină premium)</li>
+          </ul>
+          <p><strong>Toate mașinile:</strong> Întreținere regulată, asigurare CASCO, echipament complet de siguranță.</p>
+        </div>
+      </div>
+
+      <!-- ÎNSCRIERE -->
+      <div class="faq-item" data-category="inscriere">
+        <div class="faq-question">
+          <h3>📄 Ce documente am nevoie pentru înscriere?</h3>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p><strong>Lista completă de documente necesare:</strong></p>
+          <ul>
+            <li>✅ <strong>Carte de identitate</strong> (original + copie)</li>
+            <li>✅ <strong>Certificat medical</strong> (obținut de la medicul de familie sau clinici autorizate)</li>
+            <li>✅ <strong>4 fotografii</strong> tip buletin (3x4 cm, fond alb)</li>
+            <li>✅ <strong>Certificat de naștere</strong> (copie legalizată)</li>
+            <li>✅ <strong>Dovadă domiciliu</strong> (dacă domiciliul nu e în CI)</li>
+          </ul>
+          <p><strong>💡 Te ajutăm noi:</strong> Îți explicăm exact cum obții fiecare document și te îndrumăm pas cu pas!</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="inscriere">
+        <div class="faq-question">
+          <h3>🏥 Unde obțin certificatul medical?</h3>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p><strong>Opțiuni pentru certificat medical:</strong></p>
+          <ul>
+            <li>🏥 <strong>Medicul de familie</strong> - Cel mai ieftin (gratuit cu abonament sau 50-100 lei)</li>
+            <li>🏥 <strong>Clinici private autorizate</strong> - Mai rapid (100-200 lei, obții în aceeași zi)</li>
+            <li>🏥 <strong>DRPCIV Suceava</strong> - Cabinete medicale autorizate în clădirea DRPCIV</li>
+          </ul>
+          <p><strong>Ce include:</strong> Examen oftalmologic, examen psihologic (pentru C, CE, D), examen medical general.</p>
+          <p><strong>Valabilitate:</strong> 6 luni pentru categoria B, 1 an pentru C/CE/D.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="inscriere">
+        <div class="faq-question">
+          <h3>🎂 De la ce vârstă pot obține permisul?</h3>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p><strong>Vârste minime pentru fiecare categorie:</strong></p>
+          <ul>
+            <li>🛵 <strong>Categoria B1:</strong> 16 ani (cvadricicluri, ATV-uri)</li>
+            <li>🚗 <strong>Categoria B:</strong> 18 ani (autoturisme)</li>
+            <li>🚗 <strong>Categoria BE:</strong> 18 ani (auto + remorcă, necesită B)</li>
+            <li>🚚 <strong>Categoria C:</strong> 21 ani (camioane peste 3.5t)</li>
+            <li>🚛 <strong>Categoria CE:</strong> 21 ani (TIR-uri, necesită C)</li>
+            <li>🚌 <strong>Categoria D:</strong> 24 ani (autobuze)</li>
+          </ul>
+          <p><strong>💡 Important:</strong> Poți începe cursurile cu 3 luni înainte de a împlini vârsta, dar examenul se susține după împlinirea vârstei legale!</p>
+        </div>
+      </div>
+
+      <!-- CURSURI -->
+      <div class="faq-item" data-category="cursuri">
+        <div class="faq-question">
+          <h3>📚 Cum se desfășoară cursurile teoretice?</h3>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p><strong>Detalii despre școlarizarea teoretică:</strong></p>
+          <ul>
+            <li>⏱️ <strong>Durata:</strong> 30 ore legislație rutieră (categoria B)</li>
+            <li>📅 <strong>Program:</strong> Flexibil - cursuri de zi sau seară, 2-3 ori pe săptămână</li>
+            <li>📖 <strong>Materiale:</strong> Manual legislație, acces platformă online cu teste, fișe rezumat</li>
+            <li>👨‍🏫 <strong>Predare:</strong> Prezentări multimedia, discuții interactive, simulări teste</li>
+            <li>✅ <strong>Finalizare:</strong> Test de verificare intern + fișă de școlarizare pentru DRPCIV</li>
+          </ul>
+          <p><strong>💡 Bonus:</strong> Acces GRATUIT la aplicația mobilă cu toate testele DRPCIV actualizate!</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="cursuri">
+        <div class="faq-question">
+          <h3>🚗 Cum funcționează orele practice?</h3>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p><strong>Structura orelor practice (30 ore obligatorii):</strong></p>
+          <ul>
+            <li>🏟️ <strong>10 ore poligon:</strong> Manevre fundamentale (porniri, opriri, parcare, rampe)</li>
+            <li>🏙️ <strong>20 ore traseu urban:</strong> Condus în trafic real (cartiere, centru, toate condițiile)</li>
+          </ul>
+          <p><strong>Cum se programează:</strong></p>
+          <ul>
+            <li>📞 Suni instructorul direct și stabiliți ora</li>
+            <li>🚗 Instructorul vine să te ia de acasă</li>
+            <li>⏱️ Oră de 50 minute condus efectiv</li>
+            <li>📝 Fiecare oră e înregistrată în fișa de școlarizare</li>
+          </ul>
+          <p><strong>💡 Recomandare:</strong> Ideal 2-3 ore/săptămână pentru a menține continuitatea!</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="cursuri">
+        <div class="faq-question">
+          <h3>⏰ Pot face ore și în weekend/seara?</h3>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p><strong>DA! Program ultra-flexibil la START DRIVE:</strong></p>
+          <ul>
+            <li>🌅 <strong>Dimineața:</strong> De la 7:00 AM (ideal pentru trafic calm)</li>
+            <li>🌆 <strong>Seara:</strong> Până la 20:00 (perfect după serviciu)</li>
+            <li>📅 <strong>Weekend:</strong> Sâmbătă și Duminică disponibil</li>
+            <li>🎯 <strong>Program personalizat:</strong> Adaptăm după disponibilitatea ta</li>
+          </ul>
+          <p><strong>💡 Sfat:</strong> Mulți cursanți care lucrează aleg ore de seară (17:00-20:00) sau weekend. Este perfect OK!</p>
+        </div>
+      </div>
+
+      <!-- EXAMEN -->
+      <div class="faq-item" data-category="examen">
+        <div class="faq-question">
+          <h3>📝 Cum arată examenul teoretic?</h3>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p><strong>Detalii examen teoretic DRPCIV:</strong></p>
+          <ul>
+            <li>📋 <strong>Format:</strong> 26 întrebări grilă pe calculator</li>
+            <li>⏱️ <strong>Timp:</strong> 30 minute</li>
+            <li>✅ <strong>Promovare:</strong> Minim 22/26 răspunsuri corecte (85%)</li>
+            <li>❌ <strong>Greșeli permise:</strong> Maxim 4 greșeli (dar NU la întrebările cu semnificație majoră!)</li>
+            <li>🚫 <strong>Eliminatorii:</strong> Unele întrebări vitale (semne STOP, prioritate) - 1 greșeală = PICAT</li>
+          </ul>
+          <p><strong>📍 Locație:</strong> DRPCIV Suceava, Str. Cetății</p>
+          <p><strong>💰 Taxă:</strong> ~100 lei (se plătește la DRPCIV)</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="examen">
+        <div class="faq-question">
+          <h3>🚗 Cum decurge examenul practic?</h3>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p><strong>Examenul practic în 2 PROBE:</strong></p>
+          <p><strong>1️⃣ PROBA POLIGON (5-10 min):</strong></p>
+          <ul>
+            <li>Parcarea laterală (în linie)</li>
+            <li>Parcarea perpendiculară (între mașini)</li>
+            <li>Oprire-pornire în rampă</li>
+            <li>Întoarcere în 3 timpi</li>
+            <li>Mers înapoi pe linie dreaptă</li>
+          </ul>
+          <p><strong>2️⃣ PROBA TRASEU (25-30 min):</strong></p>
+          <ul>
+            <li>Condus în trafic real (10-15 km)</li>
+            <li>Inspectorul îți dă indicații vocale</li>
+            <li>Verifică: respectarea semnelor, poziționare, semnalizare, observare trafic</li>
+          </ul>
+          <p><strong>✅ Promovare:</strong> Fără greșeli eliminatorii + maxim 2-3 greșeli minore</p>
+          <p><strong>💰 Taxă:</strong> ~150 lei poligon + ~150 lei traseu = ~300 lei total</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="examen">
+        <div class="faq-question">
+          <h3>😰 Ce se întâmplă dacă pic examenul?</h3>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p><strong>Nu e sfârșitul lumii! Iată ce urmează:</strong></p>
+          <ul>
+            <li>⏱️ <strong>Reprogramare:</strong> Poți repeta după minimum 2 săptămâni</li>
+            <li>💰 <strong>Taxă:</strong> Plătești din nou taxa de examen (~100 lei teorie sau ~300 lei practică)</li>
+            <li>📚 <strong>Pregătire suplimentară:</strong> Recomandăm 2-5 ore practice înainte de reexaminare</li>
+            <li>🎯 <strong>Feedback:</strong> Primești detalii despre greșelile făcute</li>
+          </ul>
+          <p><strong>💪 La START DRIVE:</strong> Te sprijinim 100%! Analizăm greșelile, facem ore suplimentare focusate pe problemele tale și te pregătim pentru succes la a doua încercare!</p>
+          <p><strong>📊 Statistică:</strong> 85% dintre cursanții noștri promovează din prima, iar 95% din a doua încercare!</p>
+        </div>
+      </div>
+
+      <!-- FINANCIAR -->
+      <div class="faq-item" data-category="financiar">
+        <div class="faq-question">
+          <h3>💳 Pot plăti în rate?</h3>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p><strong>DA! PLATĂ în RATE fără dobândă la START DRIVE! 🎉</strong></p>
+          <ul>
+            <li>✅ <strong>Fără dobândă</strong> - plătești exact prețul pachetului, fără costuri suplimentare</li>
+            <li>✅ <strong>Flexibil:</strong> 2, 3 sau 4 rate lunare (în funcție de pachet)</li>
+            <li>✅ <strong>Fără acte multe:</strong> Doar CI și dovada de venit (buletin salariu sau declarație)</li>
+            <li>✅ <strong>Aprobat rapid:</strong> În maxim 24 ore știi dacă ești aprobat</li>
+          </ul>
+          <p><strong>Exemplu practic:</strong> Dacă pachetul costă 3.000 lei, poți plăti 3 x 1.000 lei/lună, ZERO dobândă!</p>
+          <p><strong>📞 Sună acum:</strong> 0744 420 905 pentru detalii complete despre rate!</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="financiar">
+        <div class="faq-question">
+          <h3>💰 Există costuri ascunse?</h3>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p><strong>NU! La START DRIVE suntem 100% transparenți!</strong></p>
+          <p><strong>Ce INCLUDE pachetul nostru:</strong></p>
+          <ul>
+            <li>✅ 30 ore legislație (teorie)</li>
+            <li>✅ 30 ore condus (practică: 10h poligon + 20h traseu)</li>
+            <li>✅ Materiale didactice (manual + acces platformă online)</li>
+            <li>✅ Fișa de școlarizare</li>
+            <li>✅ Însoțire la examen</li>
+          </ul>
+          <p><strong>Ce NU include (costuri separate DRPCIV):</strong></p>
+          <ul>
+            <li>❌ Certificat medical: ~100-200 lei</li>
+            <li>❌ Taxe DRPCIV (examen teoretic + practic): ~400-500 lei</li>
+            <li>❌ Ore suplimentare (dacă dorești peste cele 30 obligatorii): ~80-100 lei/oră</li>
+          </ul>
+          <p><strong>💡 Îți spunem EXACT toate costurile de la început - ZERO surprize!</strong></p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="financiar">
+        <div class="faq-question">
+          <h3>🎓 Aveți reduceri pentru studenți?</h3>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p><strong>DA! Oferte speciale pentru categorii diverse:</strong></p>
+          <ul>
+            <li>🎓 <strong>Studenți:</strong> -10% cu carnet de student valid</li>
+            <li>👨‍👩‍👧 <strong>Pachet Familie:</strong> -15% dacă vă înscrieți 2 sau mai mulți membri ai familiei</li>
+            <li>🎉 <strong>Promoții sezoniere:</strong> Reduceri speciale de Black Friday, Crăciun, Paște</li>
+            <li>🎁 <strong>Bring a Friend:</strong> Adu un prieten și amândoi primiți 5 ore gratuite!</li>
+          </ul>
+          <p><strong>📞 Sună pentru oferta curentă:</strong> 0744 420 905</p>
+          <p><strong>⚠️ Important:</strong> Reducerile nu se cumulează. Se aplică cea mai avantajoasă pentru tine!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="faq-cta">
+      <h3>Nu ai găsit răspunsul căutat?</h3>
+      <p>Suntem aici să răspundem la orice întrebare! Contactează-ne acum.</p>
+      <div class="faq-cta-buttons">
+        <a href="tel:0744420905" class="btn-faq btn-primary-faq">📞 Sună: 0744 420 905</a>
+        <a href="/#contact" class="btn-faq btn-secondary-faq">✉️ Trimite Mesaj</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // FAQ Accordion functionality
+  const faqItems = document.querySelectorAll('.faq-item');
+  
+  faqItems.forEach(item => {
+    const question = item.querySelector('.faq-question');
+    
+    question?.addEventListener('click', () => {
+      // Close other items
+      faqItems.forEach(otherItem => {
+        if (otherItem !== item && otherItem.classList.contains('active')) {
+          otherItem.classList.remove('active');
+        }
+      });
+      
+      // Toggle current item
+      item.classList.toggle('active');
+    });
+  });
+
+  // Category filter functionality
+  const categoryBtns = document.querySelectorAll('.category-btn');
+  
+  categoryBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const category = btn.getAttribute('data-category');
+      
+      // Update active button
+      categoryBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      
+      // Filter FAQ items
+      faqItems.forEach(item => {
+        const itemCategory = item.getAttribute('data-category');
+        
+        if (category === 'all' || itemCategory === category) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+          item.classList.remove('active'); // Close if open
+        }
+      });
+    });
+  });
+</script>
+
+<Footer />
+<WhatsAppButton />
+
+</MainLayout>

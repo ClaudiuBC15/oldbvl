@@ -1,0 +1,537 @@
+---
+import MainLayout from '../../layouts/main.astro';
+import TopBar from '../../components/TopBar.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import WhatsAppButton from '../../components/WhatsAppButton.astro';
+---
+
+<MainLayout>
+<TopBar />
+<Header />
+
+<!-- HERO ECHIPA -->
+<section class="hero-despre">
+  <div class="hero-despre-bg">
+    <img src="https://i.imgur.com/miHAgHu.jpeg" alt="Echipa START DRIVE" />
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="container">
+    <div class="hero-despre-content">
+      <h1>👨‍🏫 Echipa Noastră</h1>
+      <p>Instructorii care te vor ajuta să devii un șofer responsabil și încrezător</p>
+    </div>
+  </div>
+</section>
+
+<!-- ECHIPA -->
+<section class="team-section">
+  <div class="container">
+    <div class="section-header-center">
+      <h2>Cunoaște Instructorii START DRIVE</h2>
+      <p>Fiecare instructor are experiență vastă și sute de elevi promovați</p>
+    </div>
+
+    <div class="team-grid">
+      <!-- Instructor 1 - Sergiu Bivol -->
+      <div class="team-card">
+        <div class="team-photo">
+          <img src="https://i.imgur.com/miHAgHu.jpeg" alt="Bivol Sergiu" />
+          <div class="team-badge">Fondator & Instructor Șef</div>
+        </div>
+        <div class="team-info">
+          <h3>Bivol Sergiu</h3>
+          <p class="team-role">🏆 Instructor Categorii B, BE, C, CE</p>
+          <p class="team-experience">📅 <strong>20+ ani experiență</strong></p>
+          <div class="team-stats">
+            <div class="stat-small">
+              <span class="stat-number">500+</span>
+              <span class="stat-label">Absolvenți</span>
+            </div>
+            <div class="stat-small">
+              <span class="stat-number">88%</span>
+              <span class="stat-label">Rată Succes</span>
+            </div>
+          </div>
+          <div class="team-specialties">
+            <span class="specialty-tag">Răbdare infinită</span>
+            <span class="specialty-tag">Metodă personalizată</span>
+            <span class="specialty-tag">Experiență TIR</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instructor 2 - Florin Bejinariu -->
+      <div class="team-card">
+        <div class="team-photo">
+          <img src="https://i.imgur.com/N10JK2n.png" alt="Bejinariu Florin" />
+          <div class="team-badge">Instructor Senior</div>
+        </div>
+        <div class="team-info">
+          <h3>Bejinariu Florin</h3>
+          <p class="team-role">🚗 Instructor Categorii B, C</p>
+          <p class="team-experience">📅 <strong>15+ ani experiență</strong></p>
+          <div class="team-stats">
+            <div class="stat-small">
+              <span class="stat-number">350+</span>
+              <span class="stat-label">Absolvenți</span>
+            </div>
+            <div class="stat-small">
+              <span class="stat-number">85%</span>
+              <span class="stat-label">Rată Succes</span>
+            </div>
+          </div>
+          <div class="team-specialties">
+            <span class="specialty-tag">Calm și empatic</span>
+            <span class="specialty-tag">Expert în camioane</span>
+            <span class="specialty-tag">Trafic intens</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instructor 3 - Florin Tofan -->
+      <div class="team-card">
+        <div class="team-photo">
+          <img src="https://i.imgur.com/Mi1pieX.png" alt="Tofan Florin" />
+          <div class="team-badge">Instructor Activ</div>
+        </div>
+        <div class="team-info">
+          <h3>Tofan Florin</h3>
+          <p class="team-role">🚙 Instructor Categoria B</p>
+          <p class="team-experience">📅 <strong>12+ ani experiență</strong></p>
+          <div class="team-stats">
+            <div class="stat-small">
+              <span class="stat-number">280+</span>
+              <span class="stat-label">Absolvenți</span>
+            </div>
+            <div class="stat-small">
+              <span class="stat-number">82%</span>
+              <span class="stat-label">Rată Succes</span>
+            </div>
+          </div>
+          <div class="team-specialties">
+            <span class="specialty-tag">Tânăr și energic</span>
+            <span class="specialty-tag">Metode moderne</span>
+            <span class="specialty-tag">Program flexibil</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instructor 4 - Adrian Popescu -->
+      <div class="team-card">
+        <div class="team-photo">
+          <img src="https://ui-avatars.com/api/?name=Adrian+Popescu&size=400&background=dc2626&color=fff&font-size=0.4" alt="Popescu Adrian" />
+          <div class="team-badge">Instructor Legislație</div>
+        </div>
+        <div class="team-info">
+          <h3>Popescu Adrian</h3>
+          <p class="team-role">📚 Instructor Teorie & Legislație</p>
+          <p class="team-experience">📅 <strong>18+ ani experiență</strong></p>
+          <div class="team-stats">
+            <div class="stat-small">
+              <span class="stat-number">400+</span>
+              <span class="stat-label">Cursuri predate</span>
+            </div>
+            <div class="stat-small">
+              <span class="stat-number">90%</span>
+              <span class="stat-label">Rată Promovare</span>
+            </div>
+          </div>
+          <div class="team-specialties">
+            <span class="specialty-tag">Expert legislație</span>
+            <span class="specialty-tag">Metode interactive</span>
+            <span class="specialty-tag">Simulări examen</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- De ce alegem instructorii nostri -->
+    <div class="why-instructors">
+      <h2>🏆 De Ce Instructorii Noștri Sunt Speciali?</h2>
+      <div class="why-grid-simple">
+        <div class="why-item-simple">
+          <span class="why-icon-big">✅</span>
+          <h4>Certificați ISCTR</h4>
+          <p>Toți instructorii sunt certificați și autorizați oficial</p>
+        </div>
+        <div class="why-item-simple">
+          <span class="why-icon-big">❤️</span>
+          <h4>Răbdători & Empatici</h4>
+          <p>Înțeleg temerile tale și te ajută să le depășești</p>
+        </div>
+        <div class="why-item-simple">
+          <span class="why-icon-big">🎯</span>
+          <h4>Metode Personalizate</h4>
+          <p>Fiecare elev învață diferit - adaptăm stilul la tine</p>
+        </div>
+        <div class="why-item-simple">
+          <span class="why-icon-big">⭐</span>
+          <h4>Experiență Vastă</h4>
+          <p>Între 12 și 20+ ani fiecare în domeniu</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-echipa">
+  <div class="container">
+    <h2>Gata să Începi?</h2>
+    <p>Alege instructorul potrivit și rezervă-ți locul acum!</p>
+    <div class="cta-buttons">
+      <a href="/#contact" class="btn-cta-primary">📞 Contactează-ne</a>
+      <a href="/categorii" class="btn-cta-secondary">🚗 Vezi Categorii</a>
+    </div>
+  </div>
+</section>
+
+<Footer />
+<WhatsAppButton />
+</MainLayout>
+
+<style>
+.hero-despre {
+  position: relative;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-despre-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-despre-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(220,38,38,0.6) 100%);
+}
+
+.hero-despre-content {
+  position: relative;
+  z-index: 10;
+  color: white;
+  text-align: center;
+  margin: 0 auto;
+  max-width: 800px;
+}
+
+.hero-despre-content h1 {
+  font-size: 56px;
+  font-weight: 900;
+  margin-bottom: 20px;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.hero-despre-content p {
+  font-size: 22px;
+  opacity: 0.95;
+}
+
+/* Team Section */
+.team-section {
+  padding: 100px 0;
+  background: #f8f9fa;
+}
+
+.section-header-center {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-header-center h2 {
+  font-size: 42px;
+  font-weight: 900;
+  color: #1f2937;
+  margin-bottom: 15px;
+}
+
+.section-header-center p {
+  font-size: 18px;
+  color: #6b7280;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  margin-bottom: 80px;
+}
+
+.team-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 60px rgba(220,38,38,0.15);
+}
+
+.team-photo {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+}
+
+.team-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.5s ease;
+}
+
+.team-card:hover .team-photo img {
+  transform: scale(1.05);
+}
+
+.team-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 8px 20px;
+  background: rgba(220, 38, 38, 0.95);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+}
+
+.team-info {
+  padding: 35px;
+}
+
+.team-info h3 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1f2937;
+  margin-bottom: 10px;
+}
+
+.team-role {
+  font-size: 16px;
+  color: #dc2626;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.team-experience {
+  font-size: 15px;
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+.team-stats {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 20px;
+  padding: 20px;
+  background: #fef2f2;
+  border-radius: 12px;
+}
+
+.stat-small {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: 900;
+  color: #dc2626;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.team-specialties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.specialty-tag {
+  padding: 6px 14px;
+  background: #e5e7eb;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 20px;
+}
+
+/* Why Instructors */
+.why-instructors {
+  background: white;
+  border-radius: 20px;
+  padding: 60px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+}
+
+.why-instructors h2 {
+  font-size: 36px;
+  font-weight: 900;
+  color: #1f2937;
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.why-grid-simple {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.why-item-simple {
+  text-align: center;
+}
+
+.why-icon-big {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.why-item-simple h4 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 10px;
+}
+
+.why-item-simple p {
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+/* CTA Section */
+.cta-echipa {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: white;
+  text-align: center;
+}
+
+.cta-echipa h2 {
+  font-size: 42px;
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+
+.cta-echipa p {
+  font-size: 20px;
+  margin-bottom: 30px;
+  opacity: 0.95;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.btn-cta-primary,
+.btn-cta-secondary {
+  padding: 18px 40px;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-cta-primary {
+  background: white;
+  color: #dc2626;
+}
+
+.btn-cta-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.btn-cta-secondary {
+  background: rgba(255,255,255,0.2);
+  color: white;
+  border: 2px solid white;
+}
+
+.btn-cta-secondary:hover {
+  background: white;
+  color: #dc2626;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .why-grid-simple {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-despre {
+    height: 300px;
+  }
+
+  .hero-despre-content h1 {
+    font-size: 36px;
+  }
+
+  .team-section {
+    padding: 60px 0;
+  }
+
+  .team-photo {
+    height: 300px;
+  }
+
+  .why-grid-simple {
+    grid-template-columns: 1fr;
+  }
+
+  .why-instructors {
+    padding: 40px 20px;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn-cta-primary,
+  .btn-cta-secondary {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+</style>

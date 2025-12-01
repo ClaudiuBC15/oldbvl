@@ -14,6 +14,7 @@ box-sizing: border-box;
 }
 
 body {
+  padding-top: 130px;
 font-family: 'Poppins', 'Arial', sans-serif;
 overflow-x: hidden;
 }
@@ -92,11 +93,11 @@ transform: rotate(-10deg);
 
 /* Header / Navigation */
 .header {
-background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+background: #ffffff;
 color: white;
 padding: 15px 0;
 position: sticky;
-top: 0;
+top: 56px;
 z-index: 1000;
 box-shadow: 0 4px 20px rgba(220, 38, 38, 0.4);
 backdrop-filter: blur(10px);
@@ -141,28 +142,31 @@ transform: translateY(0);
 }
 
 .logo img {
-height: 70px;
-width: auto;
-filter: drop-shadow(0 0 10px rgba(220, 38, 38, 0.5));
-transition: all 0.3s;
+  height: 90px;
+  width: auto;
+  filter: drop-shadow(0 0 10px rgba(220, 38, 38, 0.5));
+  transition: all 0.3s;
+  animation: logoBounce 2s ease-in-out infinite;
 }
 
 .logo:hover img {
-filter: drop-shadow(0 0 20px rgba(220, 38, 38, 0.8));
-transform: rotate(5deg);
+  filter: drop-shadow(0 0 20px rgba(220, 38, 38, 0.8));
+  animation: none;
+  transform: scale(1.15) rotate(5deg);
+}
+
+@keyframes logoBounce {
+  0%, 100% { 
+    transform: translateY(0) rotate(0deg); 
+  }
+  50% { 
+    transform: translateY(-10px) rotate(3deg); 
+  }
 }
 
 .logo-text {
-font-size: 24px;
-font-weight: 800;
-font-family: 'Montserrat', sans-serif;
-background: linear-gradient(135deg, #dc2626 0%, #ff4444 100%);
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-background-clip: text;
-letter-spacing: 1px;
+  display: none;
 }
-
 .nav-menu {
 display: flex;
 gap: 8px;
@@ -2189,6 +2193,8 @@ scroll-behavior: smooth;
 <li><a href="#categorii">Categorii</a></li>
 <li><a href="#instructori">Instructori</a></li>
 <li><a href="#testimoniale">Testimoniale</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#blog">Blog</a></li>
 <li><a href="#contact" class="cta-btn">🚗 Înscrie-te Acum</a></li>
 </ul>
 <div class="mobile-menu-toggle" id="mobileMenuToggle">
@@ -2965,6 +2971,8 @@ Te vom contacta în maxim 24 de ore!
 <li><a href="#categorii">Categorii Permise</a></li>
 <li><a href="#instructori">Instructori</a></li>
 <li><a href="#testimoniale">Testimoniale</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#blog">Blog</a></li>
 <li><a href="#galerie">Galerie</a></li>
 <li><a href="#faq">Întrebări Frecvente</a></li>
 </ul>
@@ -2973,11 +2981,10 @@ Te vom contacta în maxim 24 de ore!
 <div class="footer-section">
 <h3>Informații Legale</h3>
 <ul>
-<li><a href="#termeni">Termeni și Condiții</a></li>
-<li><a href="#confidentialitate">Politica de Confidențialitate</a></li>
-<li><a href="#gdpr">Protecția Datelor (GDPR)</a></li>
-<li><a href="#cookies">Politica Cookies</a></li>
-<li><a href="#regulament">Regulament Intern</a></li>
+<li><a href="/termeni-conditii">📋 Termeni și Condiții</a></li>
+<li><a href="/politica-confidentialitate">🔒 Politica de Confidențialitate</a></li>
+<li><a href="https://anpc.ro" target="_blank" rel="noopener noreferrer">🛡️ ANPC - Protecția Consumatorilor ↗</a></li>
+<li><a href="https://www.dataprotection.ro" target="_blank" rel="noopener noreferrer">🔐 ANSPDCP - Protecția Datelor (GDPR) ↗</a></li>
 </ul>
 </div>
 
@@ -3223,5 +3230,3 @@ if (modal) modal.classList.remove('show');
 });
 </script>
 </MainLayout>
-
-

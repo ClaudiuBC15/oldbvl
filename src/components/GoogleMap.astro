@@ -1,0 +1,295 @@
+---
+// Google Maps Embed Component - Sediul START DRIVE BVL
+---
+
+<section class="google-map-section">
+  <div class="container">
+    <div class="section-header-center">
+      <h2 class="section-title-premium">📍 Locația Noastră</h2>
+      <p class="section-subtitle-premium">Vino să ne vizitezi! Suntem ușor de găsit în centrul Sucevei</p>
+    </div>
+
+    <div class="map-wrapper">
+      <div class="map-info-card">
+        <h3>📍 START DRIVE BVL</h3>
+        <p class="address">
+          <strong>Strada Mărăști, nr. 12</strong><br/>
+          În parcarea la MPO<br/>
+          Suceava, România
+        </p>
+        <div class="contact-quick">
+          <a href="tel:0744420905" class="contact-item">
+            📞 0744 420 905
+          </a>
+          <a href="https://www.google.com/maps/place/START+DRIVE+BVL" target="_blank" rel="noopener noreferrer" class="contact-item">
+            🗺️ Deschide în Google Maps
+          </a>
+        </div>
+        <div class="program-info">
+          <h4>🕐 Program</h4>
+          <p>
+            <strong>Luni - Vineri:</strong> 9:00 - 18:00<br/>
+            <strong>Sâmbătă:</strong> 9:00 - 14:00<br/>
+            <strong>Duminică:</strong> Închis
+          </p>
+        </div>
+      </div>
+
+      <div class="map-container">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10751.725537232458!2d26.251005!3d47.6469002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4734fd0045c8ebef%3A0x7eb8ab5f4cffcaad!2sSTART%20DRIVE%20BVL%20(Scoala%20de%20Soferi)!5e0!3m2!1sen!2sro!4v1764241896974!5m2!1sen!2sro" 
+          width="100%" 
+          height="100%" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Locația START DRIVE BVL pe Google Maps">
+        </iframe>
+      </div>
+    </div>
+
+    <!-- Landmarks / Repere -->
+    <div class="landmarks">
+      <h3>🎯 Repere importante:</h3>
+      <div class="landmarks-grid">
+        <div class="landmark-item">
+          <span class="icon">🅿️</span>
+          <span>Parcare gratuită disponibilă</span>
+        </div>
+        <div class="landmark-item">
+          <span class="icon">🚌</span>
+          <span>Acces cu transport în comun</span>
+        </div>
+        <div class="landmark-item">
+          <span class="icon">🏢</span>
+          <span>Lângă MPO Suceava</span>
+        </div>
+        <div class="landmark-item">
+          <span class="icon">♿</span>
+          <span>Acces persoane cu dizabilități</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.google-map-section {
+  padding: 80px 20px;
+  background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
+}
+
+.map-wrapper {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 30px;
+  margin-top: 50px;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  background: white;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+}
+
+.map-info-card {
+  padding: 40px;
+  background: linear-gradient(180deg, #fef2f2 0%, #ffffff 100%);
+  border-right: 2px solid #fee2e2;
+}
+
+.map-info-card h3 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #1f2937;
+  margin-bottom: 20px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.address {
+  color: #374151;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.address strong {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.contact-quick {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.contact-item {
+  display: block;
+  padding: 12px 20px;
+  background: white;
+  border: 2px solid #fee2e2;
+  border-radius: 12px;
+  color: #1f2937;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.contact-item:hover {
+  background: #dc2626;
+  color: white;
+  border-color: #dc2626;
+  transform: translateX(5px);
+}
+
+.program-info {
+  padding: 20px;
+  background: white;
+  border-radius: 15px;
+  border: 2px solid #fee2e2;
+}
+
+.program-info h4 {
+  font-size: 16px;
+  font-weight: 800;
+  color: #1f2937;
+  margin-bottom: 12px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.program-info p {
+  color: #374151;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.program-info strong {
+  color: #dc2626;
+}
+
+.map-container {
+  position: relative;
+  width: 100%;
+  min-height: 500px;
+}
+
+.map-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Landmarks */
+.landmarks {
+  max-width: 1400px;
+  margin: 50px auto 0;
+  padding: 40px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.landmarks h3 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1f2937;
+  margin-bottom: 25px;
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.landmarks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.landmark-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 25px;
+  background: linear-gradient(135deg, #fef2f2 0%, #ffffff 100%);
+  border-radius: 15px;
+  border: 2px solid #fee2e2;
+  transition: all 0.3s ease;
+}
+
+.landmark-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.15);
+  border-color: #fecaca;
+}
+
+.landmark-item .icon {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.landmark-item span:last-child {
+  color: #374151;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .map-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .map-info-card {
+    border-right: none;
+    border-bottom: 2px solid #fee2e2;
+  }
+
+  .map-container {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .google-map-section {
+    padding: 60px 15px;
+  }
+
+  .map-info-card {
+    padding: 30px 25px;
+  }
+
+  .map-info-card h3 {
+    font-size: 20px;
+  }
+
+  .map-container {
+    min-height: 350px;
+  }
+
+  .landmarks {
+    padding: 30px 20px;
+    margin-top: 30px;
+  }
+
+  .landmarks h3 {
+    font-size: 19px;
+  }
+
+  .landmarks-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .landmark-item {
+    padding: 15px 20px;
+  }
+}
+</style>

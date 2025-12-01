@@ -1,0 +1,563 @@
+---
+import MainLayout from '../../layouts/main.astro';
+import TopBar from '../../components/TopBar.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import WhatsAppButton from '../../components/WhatsAppButton.astro';
+---
+
+<MainLayout>
+<TopBar />
+<Header />
+
+<!-- HERO -->
+<section class="hero-despre">
+  <div class="hero-despre-bg">
+    <img src="https://i.imgur.com/dxsvS4U.jpeg" alt="Flota START DRIVE" />
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="container">
+    <div class="hero-despre-content">
+      <h1>🚗 Flota Noastră</h1>
+      <p>Mașini moderne, echipate complet pentru siguranța ta</p>
+    </div>
+  </div>
+</section>
+
+<!-- FLOTA -->
+<section class="flota-section">
+  <div class="container">
+    <div class="section-header-center">
+      <h2>Vehicule Premium pentru Fiecare Categorie</h2>
+      <p>Toată flota noastră este Moderna, cu ABS, ESP, airbag-uri și climatizare</p>
+    </div>
+
+    <!-- Mașini Grid -->
+    <div class="cars-grid">
+      <!-- VW T-Roc -->
+      <div class="car-card">
+        <div class="car-image">
+          <img src="https://i.imgur.com/eCqJSWH.jpeg" alt="VW T-Roc 2024" />
+          <div class="car-badge premium">PREMIUM</div>
+        </div>
+        <div class="car-details">
+          <h3>🚙 VW T-Roc 2024</h3>
+          <p class="car-category">Categoria B, BE</p>
+          <div class="car-specs">
+            <span class="spec">✓ SUV Compact</span>
+            <span class="spec">✓ Cutie automată</span>
+            <span class="spec">✓ Climatizare</span>
+            <span class="spec">✓ Senzori parcare</span>
+            <span class="spec">✓ Cameră marsarier</span>
+            <span class="spec">✓ Lane Assist</span>
+          </div>
+          <p class="car-description">
+            Cel mai modern SUV din flotă! Perfect pentru începători datorită vizibilității excelente și sistemelor de siguranță avansate.
+          </p>
+        </div>
+      </div>
+
+      <!-- VW Golf 7 -->
+      <div class="car-card">
+        <div class="car-image">
+          <img src="https://i.imgur.com/2bjGLbJ.jpeg" alt="VW Golf 7 2023" />
+          <div class="car-badge popular">POPULAR</div>
+        </div>
+        <div class="car-details">
+          <h3>🚗 VW Golf 7 - 2014</h3>
+          <p class="car-category">Categoria B</p>
+          <div class="car-specs">
+            <span class="spec">✓ Hatchback compact</span>
+            <span class="spec">✓ Cutie manuală 6+1</span>
+            <span class="spec">✓ Climatizare auto</span>
+            <span class="spec">✓ Senzori parcare</span>
+            <span class="spec">✓ Start/Stop</span>
+            <span class="spec">✓ Cruise control</span>
+          </div>
+          <p class="car-description">
+            Mașina perfectă pentru învățare! Manevrabilă, economică și foarte sigură. Cea mai solicitată de cursanți!
+          </p>
+        </div>
+      </div>
+
+      <!-- VW Polo -->
+      <div class="car-card">
+        <div class="car-image">
+          <img src="https://i.imgur.com/bjnQ0GQ.jpeg" alt="VW Polo 2023" />
+          <div class="car-badge">IDEAL ÎNCEPĂTORI</div>
+        </div>
+        <div class="car-details">
+          <h3>🚘 VW Golf 6</h3>
+          <p class="car-category">Categoria B</p>
+          <div class="car-specs">
+            <span class="spec">✓ Compact ușor de manevrat</span>
+            <span class="spec">✓ Cutie manuală</span>
+            <span class="spec">✓ AC</span>
+            <span class="spec">✓ ABS + ESP</span>
+            <span class="spec">✓ 6 airbag-uri</span>
+            <span class="spec">✓ Direcție asistată</span>
+          </div>
+          <p class="car-description">
+            Ideal pentru cei care învață prima dată! Ușor de condus, economic și foarte agil în trafic urban.
+          </p>
+        </div>
+      </div>
+
+      <!-- DAF LF Camion -->
+      <div class="car-card">
+        <div class="car-image">
+          <img src="https://i.imgur.com/iwfzyf0.jpeg" alt="DAF LF 2023" />
+          <div class="car-badge professional">B / BE</div>
+        </div>
+        <div class="car-details">
+          <h3>🚚 WW Tiguan + Remorca</h3>
+          <p class="car-category">Categoria B, BE</p>
+          <div class="car-specs">
+            <span class="spec">✓ Interior spațios și confortabil, cu finisaje de calitate</span>
+            <span class="spec">✓ Motor 2.0</span>
+            <span class="spec">✓ Cutie manuală 6+1</span>
+            <span class="spec">✓ Climatizare cabină</span>
+            <span class="spec">✓ Manevrabilitate foarte bună, ușor de controlat în oraș</span>
+            <span class="spec">✓ Sisteme de siguranță avansate (ABS, ESP, Airbag-uri multiple)</span>
+          </div>
+          <p class="car-description">
+            Volkswagen Tiguan este un SUV compact, ideal pentru cei care vor o mașină sigură, modernă și ușor de condus.
+          </p>
+        </div>
+      </div>
+
+      <!-- Mercedes Sprinter -->
+      <div class="car-card">
+        <div class="car-image">
+          <img src="https://i.imgur.com/APmyKRo.jpeg" alt="Mercedes Sprinter" />
+          <div class="car-badge">16 ani</div>
+        </div>
+        <div class="car-details">
+          <h3>🚐 Relive 2022 </h3>
+          <p class="car-category">Categoria B1</p>
+          <div class="car-specs">
+            <span class="spec">✓ 1 locur pasager</span>
+            <span class="spec">✓ Motor 1.0</span>
+            <span class="spec">✓ Cutie automată</span>
+            <span class="spec">✓ AC</span>
+            <span class="spec">✓ Sistem siguranță modern</span>
+            <span class="spec">✓ Cameră 360°</span>
+          </div>
+          <p class="car-description">
+            Mașină mică, perfectă pentru șoferii tineri aflați la început de drum.
+          </p>
+        </div>
+      </div>
+
+      <!-- Remorcă BE -->
+      <div class="car-card">
+        <div class="car-image">
+          <img src="https://i.imgur.com/hw0FN4b.jpeg" alt="Camion + Remorca" />
+          <div class="car-badge">CATEGORIA C + CE</div>
+        </div>
+        <div class="car-details">
+          <h3>🚛 DAF LF </h3>
+          <p class="car-category">Categoria C + CE</p>
+          <div class="car-specs">
+            <span class="spec">✓ Cutie Automata</span>
+            <span class="spec">✓ Sistem frânare</span>
+            <span class="spec">✓ Senzori laterali</span>
+            <span class="spec">✓ Usor de manevrat</span>
+            <span class="spec">✓ Motor 210 CP</span>
+            <span class="spec">✓ Tahograf digital</span>
+          </div>
+          <p class="car-description">
+            Camion profesional pentru categoria C! Modern, confortabil și perfect pentru pregătirea examenului..
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- De ce flota noastră e specială -->
+    <div class="why-fleet">
+      <h2>🏆 De Ce Flota START DRIVE Este Unică?</h2>
+      <div class="why-fleet-grid">
+        <div class="fleet-benefit">
+          <span class="benefit-icon">✨</span>
+          <h4>100% Modele Usor de Condus!!</h4>
+          <p>Toate mașinile sunt usor de CONDUS! Perfecte pentru cei aflati la inceput de drum!</p>
+        </div>
+        <div class="fleet-benefit">
+          <span class="benefit-icon">🛡️</span>
+          <h4>Sisteme Siguranță Moderne</h4>
+          <p>ABS, ESP, airbag-uri, senzori parcare, camere - totul pentru siguranța ta maximă</p>
+        </div>
+        <div class="fleet-benefit">
+          <span class="benefit-icon">❄️</span>
+          <h4>Climatizare în Toate</h4>
+          <p>Confort maxim indiferent de anotimp! Nu vei transpira vara sau îngheța iarna</p>
+        </div>
+        <div class="fleet-benefit">
+          <span class="benefit-icon">🔧</span>
+          <h4>Întreținere Constantă</h4>
+          <p>Service la zi, verificări tehnice periodice - mașinile sunt mereu în stare perfectă</p>
+        </div>
+        <div class="fleet-benefit">
+          <span class="benefit-icon">🧼</span>
+          <h4>Curățenie Impecabilă</h4>
+          <p>Igienizare zilnică, dezinfecție, miros plăcut - un mediu curat pentru fiecare elev</p>
+        </div>
+        <div class="fleet-benefit">
+          <span class="benefit-icon">⚡</span>
+          <h4>Tehnologie Modernă</h4>
+          <p>Bluetooth, USB, ecrane digitale - te obișnuiești cu mașinile moderne de azi</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-echipa">
+  <div class="container">
+    <h2>Vrei să Conduci Aceste Mașini?</h2>
+    <p>Înscrie-te acum și începe instruirea pe flota cea mai modernă din Suceava!</p>
+    <div class="cta-buttons">
+      <a href="/#contact" class="btn-cta-primary">🚗 Înscrie-te Acum</a>
+      <a href="/categorii" class="btn-cta-secondary">📋 Vezi Categorii</a>
+    </div>
+  </div>
+</section>
+
+<Footer />
+<WhatsAppButton />
+</MainLayout>
+
+<style>
+.hero-despre {
+  position: relative;
+  height: 450px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-despre-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-despre-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(220,38,38,0.6) 100%);
+}
+
+.hero-despre-content {
+  position: relative;
+  z-index: 10;
+  color: white;
+  text-align: center;
+  margin: 0 auto;
+  max-width: 800px;
+}
+
+.hero-despre-content h1 {
+  font-size: 56px;
+  font-weight: 900;
+  margin-bottom: 20px;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.hero-despre-content p {
+  font-size: 22px;
+  opacity: 0.95;
+}
+
+/* Flota Section */
+.flota-section {
+  padding: 100px 0;
+  background: #f8f9fa;
+}
+
+.section-header-center {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-header-center h2 {
+  font-size: 42px;
+  font-weight: 900;
+  color: #1f2937;
+  margin-bottom: 15px;
+}
+
+.section-header-center p {
+  font-size: 18px;
+  color: #6b7280;
+}
+
+/* Cars Grid */
+.cars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  margin-bottom: 80px;
+}
+
+.car-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+
+.car-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 60px rgba(220,38,38,0.15);
+}
+
+.car-image {
+  position: relative;
+  height: 350px;
+  overflow: hidden;
+}
+
+.car-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.car-card:hover .car-image img {
+  transform: scale(1.1);
+}
+
+.car-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 8px 20px;
+  background: rgba(220, 38, 38, 0.95);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+}
+
+.car-badge.premium {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
+.car-badge.popular {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.car-badge.professional {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+}
+
+.car-details {
+  padding: 35px;
+}
+
+.car-details h3 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #1f2937;
+  margin-bottom: 8px;
+}
+
+.car-category {
+  color: #dc2626;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.car-specs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.spec {
+  font-size: 13px;
+  color: #374151;
+  font-weight: 500;
+  padding: 6px 0;
+}
+
+.car-description {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #6b7280;
+  padding-top: 15px;
+  border-top: 2px solid #f3f4f6;
+}
+
+/* Why Fleet */
+.why-fleet {
+  background: white;
+  border-radius: 20px;
+  padding: 60px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+}
+
+.why-fleet h2 {
+  font-size: 36px;
+  font-weight: 900;
+  color: #1f2937;
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.why-fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.fleet-benefit {
+  text-align: center;
+}
+
+.benefit-icon {
+  font-size: 52px;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.fleet-benefit h4 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 12px;
+}
+
+.fleet-benefit p {
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.7;
+}
+
+/* CTA */
+.cta-echipa {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: white;
+  text-align: center;
+}
+
+.cta-echipa h2 {
+  font-size: 42px;
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+
+.cta-echipa p {
+  font-size: 20px;
+  margin-bottom: 30px;
+  opacity: 0.95;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.btn-cta-primary,
+.btn-cta-secondary {
+  padding: 18px 40px;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-cta-primary {
+  background: white;
+  color: #dc2626;
+}
+
+.btn-cta-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.btn-cta-secondary {
+  background: rgba(255,255,255,0.2);
+  color: white;
+  border: 2px solid white;
+}
+
+.btn-cta-secondary:hover {
+  background: white;
+  color: #dc2626;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .cars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .why-fleet-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-despre {
+    height: 300px;
+  }
+
+  .hero-despre-content h1 {
+    font-size: 36px;
+  }
+
+  .flota-section {
+    padding: 60px 0;
+  }
+
+  .car-image {
+    height: 250px;
+  }
+
+  .car-specs {
+    grid-template-columns: 1fr;
+  }
+
+  .why-fleet {
+    padding: 40px 20px;
+  }
+
+  .why-fleet-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn-cta-primary,
+  .btn-cta-secondary {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+</style>

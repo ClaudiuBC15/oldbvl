@@ -1,0 +1,1554 @@
+---
+import MainLayout from '../layouts/main.astro';
+import TopBar from '../components/TopBar.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import GoogleMap from '../components/GoogleMap.astro';
+---
+
+
+<MainLayout>
+
+<TopBar />
+<Header />
+
+<!-- HERO SECTION PREMIUM cu Video Background -->
+<section id="home" class="hero-premium">
+  <!-- Video Background -->
+  <div class="hero-video-container">
+    <video autoplay muted loop playsinline class="hero-video">
+      <source src="https://cdn.pixabay.com/video/2019/07/25/25366-350607751_large.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+  </div>
+  
+  <!-- Slideshow Background (fallback for mobile) -->
+  <div class="hero-slideshow">
+    <div class="slide active" style="background-image: url('https://i.imgur.com/dxsvS4U.jpeg');"></div>
+    <div class="slide" style="background-image: url('https://i.imgur.com/2bjGLbJ.jpeg');"></div>
+    <div class="slide" style="background-image: url('https://i.imgur.com/bjnQ0GQ.jpeg');"></div>
+    <div class="slide" style="background-image: url('https://i.imgur.com/YelMohR.jpeg');"></div>
+  </div>
+
+  <div class="hero-content-wrapper">
+    <div class="hero-content-premium">
+      <!-- Main Heading -->
+      <h1 class="hero-title-premium">
+        Obține-ți <span class="text-highlight">Permisul Auto</span><br/>
+        cu Încredere la <span class="brand-name">START DRIVE!</span>
+      </h1>
+      
+      <p class="hero-subtitle-premium">
+        Școala de șoferi de încredere din Suceava<br/>
+        <strong>Peste 500 de absolvenți fericiți!</strong>
+      </p>
+
+      <!-- Trust Badges Row -->
+      <div class="hero-trust-badges">
+        <div class="trust-badge-hero">
+          <div class="badge-icon">💳</div>
+          <div class="badge-text">
+            <strong>PLATĂ în RATE</strong>
+            <span>Fără dobândă</span>
+          </div>
+        </div>
+        
+        <div class="trust-badge-hero">
+          <div class="badge-icon">⭐</div>
+          <div class="badge-text">
+            <strong>85% Rată Succes</strong>
+            <span>500+ absolvenți</span>
+          </div>
+        </div>
+        
+        <div class="trust-badge-hero">
+          <div class="badge-icon">🏆</div>
+          <div class="badge-text">
+            <strong>20 Ani Experiență</strong>
+            <span>Instructori certificați</span>
+          </div>
+        </div>
+        
+        <div class="trust-badge-hero">
+          <div class="badge-icon">🚗</div>
+          <div class="badge-text">
+            <strong>Flotă Modernă 2024</strong>
+            <span>6 vehicule echipate</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="hero-cta-buttons">
+        <a href="#contact" class="btn-hero btn-hero-primary">
+          🚗 Înscrie-te Acum - Locuri Limitate!
+        </a>
+        <a href="tel:0744420905" class="btn-hero btn-hero-secondary">
+          📞 Sună: 0744 420 905
+        </a>
+      </div>
+
+      <!-- Extra Info -->
+      <p class="hero-extra-info">
+        ✓ Fără costuri ascunse &nbsp;|&nbsp; ✓ Program flexibil &nbsp;|&nbsp; ✓ Certificări oficiale
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- DE CE START DRIVE? - PREMIUM SECTION -->
+<section class="why-start-drive-premium">
+  <div class="container">
+    <div class="section-header-center">
+      <h2 class="section-title-premium">🏆 De Ce Să Alegi START DRIVE?</h2>
+      <p class="section-subtitle-premium">Avantajele care ne fac lideri în Suceava</p>
+    </div>
+
+    <div class="why-grid-premium">
+      <div class="why-card-premium">
+        <div class="why-icon-premium">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <h3>Rată de Succes 85%</h3>
+        <p>Peste 500 de cursanți au promovat examenul din prima încercare alături de echipa noastră!</p>
+      </div>
+
+      <div class="why-card-premium">
+        <div class="why-icon-premium">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+        </div>
+        <h3>Instructori Profesioniști</h3>
+        <p>Echipă cu peste 20 de ani experiență în formare, răbdători și dedicați succesului tău</p>
+      </div>
+
+      <div class="why-card-premium">
+        <div class="why-icon-premium">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <h3>Program Flexibil</h3>
+        <p>Ore de condus adaptate programului tău - dimineață, seară sau weekend</p>
+      </div>
+
+      <div class="why-card-premium">
+        <div class="why-icon-premium">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+          </svg>
+        </div>
+        <h3>PLATĂ în RATE</h3>
+        <p>Fără dobândă! Împarte costul în rate lunare convenabile pentru bugetul tău</p>
+      </div>
+
+      <div class="why-card-premium">
+        <div class="why-icon-premium">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        </div>
+        <h3>Flotă Modernă</h3>
+        <p>6 vehicule echipate cu toate dotările de siguranță: ABS, ESP, airbag-uri</p>
+      </div>
+
+      <div class="why-card-premium">
+        <div class="why-icon-premium">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <h3>Suport Complet</h3>
+        <p>Te ajutăm cu toate documentele, pregătirea pentru examen și îndrumări post-permis</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS COUNTER SECTION -->
+<section class="stats-section-premium">
+  <div class="container">
+    <div class="stats-grid-premium">
+      <div class="stat-card-premium">
+        <div class="stat-icon-premium">👥</div>
+        <div class="stat-number-premium" data-target="500">0</div>
+        <div class="stat-label-premium">Absolvenți Fericiți</div>
+      </div>
+
+      <div class="stat-card-premium">
+        <div class="stat-icon-premium">📈</div>
+        <div class="stat-number-premium" data-target="85">0</div>
+        <div class="stat-label-premium">Rată de Succes (%)</div>
+      </div>
+
+      <div class="stat-card-premium">
+        <div class="stat-icon-premium">🏆</div>
+        <div class="stat-number-premium" data-target="20">0</div>
+        <div class="stat-label-premium">Ani Experiență</div>
+      </div>
+
+      <div class="stat-card-premium">
+        <div class="stat-icon-premium">👨‍🏫</div>
+        <div class="stat-number-premium" data-target="4">0</div>
+        <div class="stat-label-premium">Instructori Experți</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEDIUL NOSTRU - COMPACT ECHILIBRAT -->
+<section class="facility-compact-section">
+  <div class="container">
+    <div class="section-header-center">
+      <h2 class="section-title-premium">🏢 Sediul & Facilitățile Noastre</h2>
+      <p class="section-subtitle-premium">Locație modernă cu echipamente de ultimă generație</p>
+    </div>
+
+    <div class="facility-compact-grid">
+      <!-- Poza Exterior -->
+      <div class="facility-compact-card">
+        <img src="https://i.imgur.com/SsZQl1w.jpeg" alt="Sediul START DRIVE - Exterior" loading="lazy" />
+        <div class="compact-overlay">
+          <h3>📍 Sediul Principal</h3>
+          <p>Strada Mărăști, nr. 12, Suceava</p>
+        </div>
+      </div>
+
+      <!-- Poza Interior -->
+      <div class="facility-compact-card">
+        <img src="https://i.imgur.com/tYnyWLj.jpeg" alt="Sediul START DRIVE - Interior" loading="lazy" />
+        <div class="compact-overlay">
+          <h3>🏢 Facilități Moderne</h3>
+          <p>Săli de curs cu AC și echipamente didactice</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features List -->
+    <div class="facility-features-compact">
+      <div class="feature-compact">
+        <span class="icon">✓</span>
+        <span>Săli de curs moderne cu AC</span>
+      </div>
+      <div class="feature-compact">
+        <span class="icon">✓</span>
+        <span>Echipamente didactice de ultimă generație</span>
+      </div>
+      <div class="feature-compact">
+        <span class="icon">✓</span>
+        <span>Parcare privată pentru elevi</span>
+      </div>
+      <div class="feature-compact">
+        <span class="icon">✓</span>
+        <span>Locație centrală în Suceava</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* Facility Compact Section */
+.facility-compact-section {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.facility-compact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-top: 40px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.facility-compact-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 16/10;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.facility-compact-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.facility-compact-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.facility-compact-card:hover img {
+  transform: scale(1.1);
+}
+
+.compact-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+  padding: 25px;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.facility-compact-card:hover .compact-overlay {
+  transform: translateY(0);
+}
+
+.compact-overlay h3 {
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.compact-overlay p {
+  color: rgba(255,255,255,0.9);
+  font-size: 14px;
+}
+
+.facility-features-compact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.feature-compact {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+
+.feature-compact:hover {
+  transform: translateX(5px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+.feature-compact .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: white;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.feature-compact span:last-child {
+  color: #333;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .facility-compact-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .facility-features-compact {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .feature-compact {
+    padding: 12px 15px;
+  }
+}
+</style>
+
+<!-- PREVIEW GALERIE - Video + 3 Poze -->
+<section id="galerie-preview" class="gallery-preview-section">
+  <div class="container">
+    <div class="section-header-center">
+      <h2 class="section-title-premium">📸 Absolvenți Fericiți</h2>
+      <p class="section-subtitle-premium">Povești de succes - Elevi care au promovat examenul!</p>
+    </div>
+
+    <div class="gallery-preview-layout">
+      <!-- Video Central -->
+      <div class="gallery-video-card">
+        <div class="video-wrapper">
+          <iframe 
+            src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1351122966348782%2F&show_text=false&width=267&t=0" 
+            style="border:none;overflow:hidden;width:100%;height:100%;" 
+            scrolling="no" 
+            frameborder="0" 
+            allowfullscreen="true" 
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+          </iframe>
+        </div>
+        <div class="video-caption">
+          <h3>🎬 START DRIVE în Acțiune</h3>
+          <p>Vezi atmosfera din școala noastră!</p>
+        </div>
+      </div>
+
+      <!-- 3 Poze Preview -->
+      <div class="gallery-preview-grid">
+        <div class="gallery-preview-item">
+          <img src="https://i.imgur.com/a7H0dcY.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="preview-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-preview-item">
+          <img src="https://i.imgur.com/y7rAASu.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="preview-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-preview-item">
+          <img src="https://i.imgur.com/TNY8kty.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="preview-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Vedere Mai Multe -->
+    <div class="gallery-cta-link">
+      <a href="/galerie" class="btn-view-gallery">
+        📸 Vezi Toată Galeria (500+ Absolvenți)
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+/* Gallery Preview Section */
+.gallery-preview-section {
+  padding: 80px 0;
+  background: #fff;
+}
+
+.gallery-preview-layout {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 40px;
+  margin-top: 50px;
+  align-items: start;
+}
+
+/* Video Card */
+.gallery-video-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 100px;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  background: #000;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.video-caption {
+  padding: 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: white;
+}
+
+.video-caption h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.video-caption p {
+  font-size: 14px;
+  opacity: 0.95;
+}
+
+/* Preview Grid - 3 Poze */
+.gallery-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.gallery-preview-item {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.gallery-preview-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.gallery-preview-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-preview-item:hover img {
+  transform: scale(1.1);
+}
+
+.preview-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(220, 38, 38, 0.9), transparent);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-preview-item:hover .preview-overlay {
+  opacity: 1;
+}
+
+.preview-overlay span {
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+/* CTA Link */
+.gallery-cta-link {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.btn-view-gallery {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 40px;
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(220, 38, 38, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-view-gallery:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(220, 38, 38, 0.4);
+}
+
+.btn-view-gallery svg {
+  transition: transform 0.3s ease;
+}
+
+.btn-view-gallery:hover svg {
+  transform: translateX(5px);
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .gallery-preview-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .gallery-video-card {
+    position: relative;
+    top: 0;
+  }
+
+  .gallery-preview-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .gallery-preview-section {
+    padding: 60px 0;
+  }
+
+  .video-wrapper {
+    height: 400px;
+  }
+
+  .gallery-preview-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .btn-view-gallery {
+    font-size: 16px;
+    padding: 16px 32px;
+  }
+}
+</style>
+
+<!-- CUM FUNCȚIONEAZĂ -->
+<section id="how-it-works" class="how-it-works-premium">
+  <div class="container">
+    <div class="section-header-center">
+      <h2 class="section-title-premium">🎯 Cum Funcționează?</h2>
+      <p class="section-subtitle-premium">Drumul tău către permis în 4 pași simpli</p>
+    </div>
+
+    <div class="timeline-premium">
+      <div class="timeline-item-premium">
+        <div class="timeline-number">1</div>
+        <div class="timeline-icon">📝</div>
+        <h3>Înscriere</h3>
+        <p>Completezi formularul sau ne suni. Îți pregătim actele și certificatul medical.</p>
+        <span class="timeline-duration">⏱️ 1 zi</span>
+      </div>
+
+      <div class="timeline-item-premium">
+        <div class="timeline-number">2</div>
+        <div class="timeline-icon">📚</div>
+        <h3>Școlarizare Teoretică</h3>
+        <p>30 ore legislație rutieră + simulări examen. Materiale moderne și instructori experimentați.</p>
+        <span class="timeline-duration">⏱️ 2-3 săptămâni</span>
+      </div>
+
+      <div class="timeline-item-premium">
+        <div class="timeline-number">3</div>
+        <div class="timeline-icon">🚗</div>
+        <h3>Școlarizare Practică</h3>
+        <p>30 ore condus real: 10 ore poligon + 20 ore traseu urban. Pregătire completă pentru examen.</p>
+        <span class="timeline-duration">⏱️ 4-6 săptămâni</span>
+      </div>
+
+      <div class="timeline-item-premium">
+        <div class="timeline-number">4</div>
+        <div class="timeline-icon">🎉</div>
+        <h3>Permis Obținut!</h3>
+        <p>Felicitări! Ești oficial șofer cu permis! Te așteptăm să ne recomanzi prietenilor.</p>
+        <span class="timeline-duration">✅ Succes garantat!</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOTA NOASTRĂ cu CAROUSEL -->
+<section class="fleet-section-premium">
+  <div class="container">
+    <div class="section-header-center">
+      <h2 class="section-title-premium">🚗 Flota Noastră Modernă</h2>
+      <p class="section-subtitle-premium">Mașinile reale pe care vei învăța să conduci</p>
+    </div>
+
+    <div class="fleet-carousel-wrapper">
+      <!-- Navigation Arrows -->
+      <button class="fleet-nav fleet-prev" aria-label="Mașina precedentă">‹</button>
+      <button class="fleet-nav fleet-next" aria-label="Mașina următoare">›</button>
+
+      <!-- Carousel Container -->
+      <div class="fleet-carousel">
+        <!-- VW T-Roc -->
+        <div class="fleet-card-premium active">
+          <div class="fleet-image-wrapper">
+            <img src="https://i.imgur.com/dxsvS4U.jpeg" alt="Volkswagen T-Roc" />
+            <span class="fleet-badge">PREMIUM</span>
+          </div>
+          <div class="fleet-info">
+            <h3>VW T-Roc</h3>
+            <p class="fleet-category">Categoria B</p>
+            <ul class="fleet-features">
+              <li>✓ SUV modern 2024</li>
+              <li>✓ ABS + ESP + Airbag-uri</li>
+              <li>✓ Climatizare</li>
+              <li>✓ Vizibilitate excelentă</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Golf 7 -->
+        <div class="fleet-card-premium">
+          <div class="fleet-image-wrapper">
+            <img src="https://i.imgur.com/2bjGLbJ.jpeg" alt="Volkswagen Golf 7" />
+            <span class="fleet-badge">POPULAR</span>
+          </div>
+          <div class="fleet-info">
+            <h3>VW Golf 7</h3>
+            <p class="fleet-category">Categoria B</p>
+            <ul class="fleet-features">
+              <li>✓ Compact și manevrabil</li>
+              <li>✓ Sistem siguranță</li>
+              <li>✓ Confort maxim</li>
+              <li>✓ Ideal pentru începători</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Golf 6 -->
+        <div class="fleet-card-premium">
+          <div class="fleet-image-wrapper">
+            <img src="https://i.imgur.com/bjnQ0GQ.jpeg" alt="Volkswagen Golf 6" />
+            <span class="fleet-badge">EXAMEN</span>
+          </div>
+          <div class="fleet-info">
+            <h3>VW Golf 6</h3>
+            <p class="fleet-category">Categoria B</p>
+            <ul class="fleet-features">
+              <li>✓ Mașină examen</li>
+              <li>✓ Fiabilitate maximă</li>
+              <li>✓ Echipare completă</li>
+              <li>✓ Ușor de condus</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Relive B1 -->
+        <div class="fleet-card-premium">
+          <div class="fleet-image-wrapper">
+            <img src="https://i.imgur.com/pPD7DLq.jpeg" alt="Relive - Categoria B1" />
+            <span class="fleet-badge">16 ANI</span>
+          </div>
+          <div class="fleet-info">
+            <h3>Relive (B1)</h3>
+            <p class="fleet-category">Categoria B1 - 16 ani</p>
+            <ul class="fleet-features">
+              <li>✓ Perfect pentru tineri</li>
+              <li>✓ Cvadriciclu omologat</li>
+              <li>✓ Siguranță sporită</li>
+              <li>✓ Primii pași în trafic</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- VW Tiguan + Remorcă BE -->
+        <div class="fleet-card-premium">
+          <div class="fleet-image-wrapper">
+            <img src="https://i.imgur.com/YelMohR.jpeg" alt="VW Tiguan cu remorcă" />
+            <span class="fleet-badge">BE</span>
+          </div>
+          <div class="fleet-info">
+            <h3>VW Tiguan + Remorcă</h3>
+            <p class="fleet-category">Categoria BE</p>
+            <ul class="fleet-features">
+              <li>✓ SUV + remorcă</li>
+              <li>✓ Pregătire completă</li>
+              <li>✓ Manevre avansate</li>
+              <li>✓ Instructor dedicat</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- DAF LF C+CE -->
+        <div class="fleet-card-premium">
+          <div class="fleet-image-wrapper">
+            <img src="https://i.imgur.com/weVjicm.jpeg" alt="DAF LF cu remorcă" />
+            <span class="fleet-badge fleet-badge-pro">C + CE</span>
+          </div>
+          <div class="fleet-info">
+            <h3>DAF LF + Remorcă</h3>
+            <p class="fleet-category">Categorii C și CE</p>
+            <ul class="fleet-features">
+              <li>✓ Camion profesional</li>
+              <li>✓ Remorcă pentru CE</li>
+              <li>✓ Echipament complet</li>
+              <li>✓ Carieră în transport</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dots Indicators -->
+      <div class="fleet-dots">
+        <span class="fleet-dot active" data-index="0"></span>
+        <span class="fleet-dot" data-index="1"></span>
+        <span class="fleet-dot" data-index="2"></span>
+        <span class="fleet-dot" data-index="3"></span>
+        <span class="fleet-dot" data-index="4"></span>
+        <span class="fleet-dot" data-index="5"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* Fleet Carousel Styles */
+.fleet-carousel-wrapper {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 80px;
+}
+
+.fleet-carousel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.fleet-card-premium {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.fleet-card-premium.active {
+  display: block;
+  opacity: 1;
+  animation: fadeInScale 0.5s ease;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Navigation Arrows */
+.fleet-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: white;
+  border: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-size: 32px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+  box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+}
+
+.fleet-nav:hover {
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.5);
+}
+
+.fleet-prev {
+  left: 0;
+}
+
+.fleet-next {
+  right: 0;
+}
+
+/* Dots Indicators */
+.fleet-dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.fleet-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #d1d5db;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.fleet-dot:hover {
+  background: #9ca3af;
+  transform: scale(1.2);
+}
+
+.fleet-dot.active {
+  background: #dc2626;
+  width: 40px;
+  border-radius: 6px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .fleet-carousel-wrapper {
+    padding: 20px 50px;
+  }
+
+  .fleet-nav {
+    width: 45px;
+    height: 45px;
+    font-size: 24px;
+  }
+
+  .fleet-prev {
+    left: -10px;
+  }
+
+  .fleet-next {
+    right: -10px;
+  }
+
+  .fleet-dots {
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .fleet-dot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .fleet-dot.active {
+    width: 30px;
+  }
+}
+</style>
+
+<!-- CATEGORII DE PERMISE - Premium Design -->
+<section id="categorii" class="categorii-section-premium">
+  <div class="container">
+    <div class="section-header-center">
+      <h2 class="section-title-premium">📋 Categorii de Permise</h2>
+      <p class="section-subtitle-premium">Oferim cursuri pentru toate categoriile de permis auto</p>
+    </div>
+
+    <div class="categorii-grid-premium">
+      <!-- Categoria B -->
+      <div class="categorie-card-premium popular">
+        <span class="popular-ribbon">CEL MAI POPULAR</span>
+        <div class="categorie-header">
+          <div class="categorie-icon-large">🚗</div>
+          <h3>Categoria B</h3>
+          <p class="categorie-subtitle">Autoturisme până la 3.5 tone</p>
+        </div>
+        <div class="categorie-body">
+          <div class="categorie-stats">
+            <div class="stat-item">
+              <span class="stat-icon">📚</span>
+              <span class="stat-text">30h teorie</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">🚗</span>
+              <span class="stat-text">30h practică</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">📅</span>
+              <span class="stat-text">2-3 luni</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">🎯</span>
+              <span class="stat-text">18 ani</span>
+            </div>
+          </div>
+          <div class="categorie-cta-box">
+            <p class="cta-text">💬 Sună-ne pentru detalii complete despre preț și pachete disponibile!</p>
+            <a href="tel:0744420905" class="btn-categorie btn-call">📞 Sună Acum</a>
+            <a href="#contact" class="btn-categorie btn-contact">✉️ Contactează-ne</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categoria B1 -->
+      <div class="categorie-card-premium">
+        <div class="categorie-header">
+          <div class="categorie-icon-large">🛵</div>
+          <h3>Categoria B1</h3>
+          <p class="categorie-subtitle">Cvadricicluri și ATV-uri</p>
+        </div>
+        <div class="categorie-body">
+          <div class="categorie-stats">
+            <div class="stat-item">
+              <span class="stat-icon">📚</span>
+              <span class="stat-text">20h teorie</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">🛵</span>
+              <span class="stat-text">15h practică</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">📅</span>
+              <span class="stat-text">1-2 luni</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">🎯</span>
+              <span class="stat-text">16 ani</span>
+            </div>
+          </div>
+          <div class="categorie-cta-box">
+            <p class="cta-text">💬 Sună-ne pentru detalii complete despre preț și pachete disponibile!</p>
+            <a href="tel:0744420905" class="btn-categorie btn-call">📞 Sună Acum</a>
+            <a href="#contact" class="btn-categorie btn-contact">✉️ Contactează-ne</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categoria BE -->
+      <div class="categorie-card-premium">
+        <div class="categorie-header">
+          <div class="categorie-icon-large">🚙</div>
+          <h3>Categoria BE</h3>
+          <p class="categorie-subtitle">Autoturism cu remorcă</p>
+        </div>
+        <div class="categorie-body">
+          <div class="categorie-stats">
+            <div class="stat-item">
+              <span class="stat-icon">📚</span>
+              <span class="stat-text">15h teorie</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">🚙</span>
+              <span class="stat-text">20h practică</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">📅</span>
+              <span class="stat-text">1-2 luni</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">⚠️</span>
+              <span class="stat-text">Necesită B</span>
+            </div>
+          </div>
+          <div class="categorie-cta-box">
+            <p class="cta-text">💬 Sună-ne pentru detalii complete despre preț și pachete disponibile!</p>
+            <a href="tel:0744420905" class="btn-categorie btn-call">📞 Sună Acum</a>
+            <a href="#contact" class="btn-categorie btn-contact">✉️ Contactează-ne</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categoria C -->
+      <div class="categorie-card-premium professional">
+        <span class="popular-ribbon professional-ribbon">CARIERĂ</span>
+        <div class="categorie-header">
+          <div class="categorie-icon-large">🚚</div>
+          <h3>Categoria C</h3>
+          <p class="categorie-subtitle">Camioane peste 3.5 tone</p>
+        </div>
+        <div class="categorie-body">
+          <div class="categorie-stats">
+            <div class="stat-item">
+              <span class="stat-icon">📚</span>
+              <span class="stat-text">28h teorie</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">🚚</span>
+              <span class="stat-text">30h practică</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">📅</span>
+              <span class="stat-text">2-3 luni</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">🎯</span>
+              <span class="stat-text">18 ani</span>
+            </div>
+          </div>
+          <div class="categorie-cta-box">
+            <p class="cta-text">💬 Sună-ne pentru detalii complete despre preț și pachete disponibile!</p>
+            <a href="tel:0744420905" class="btn-categorie btn-call">📞 Sună Acum</a>
+            <a href="#contact" class="btn-categorie btn-contact">✉️ Contactează-ne</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categoria CE -->
+      <div class="categorie-card-premium premium">
+        <span class="popular-ribbon premium-ribbon">PREMIUM</span>
+        <div class="categorie-header">
+          <div class="categorie-icon-large">🚛</div>
+          <h3>Categoria CE</h3>
+          <p class="categorie-subtitle">TIR-uri și transport internațional</p>
+        </div>
+        <div class="categorie-body">
+          <div class="categorie-stats">
+            <div class="stat-item">
+              <span class="stat-icon">📚</span>
+              <span class="stat-text">20h teorie</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">🚛</span>
+              <span class="stat-text">25h practică</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">📅</span>
+              <span class="stat-text">2-3 luni</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">⚠️</span>
+              <span class="stat-text">Necesită C</span>
+            </div>
+          </div>
+          <div class="categorie-cta-box">
+            <p class="cta-text">💬 Sună-ne pentru detalii complete despre preț și pachete disponibile!</p>
+            <a href="tel:0744420905" class="btn-categorie btn-call">📞 Sună Acum</a>
+            <a href="#contact" class="btn-categorie btn-contact">✉️ Contactează-ne</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categoria D -->
+      <div class="categorie-card-premium transport">
+        <span class="popular-ribbon transport-ribbon">TRANSPORT PASAGERI</span>
+        <div class="categorie-header">
+          <div class="categorie-icon-large">🚌</div>
+          <h3>Categoria D</h3>
+          <p class="categorie-subtitle">Autobuze și transport persoane</p>
+        </div>
+        <div class="categorie-body">
+          <div class="categorie-stats">
+            <div class="stat-item">
+              <span class="stat-icon">📚</span>
+              <span class="stat-text">28h teorie</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">🚌</span>
+              <span class="stat-text">30h practică</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">📅</span>
+              <span class="stat-text">2-3 luni</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">🎯</span>
+              <span class="stat-text">24 ani</span>
+            </div>
+          </div>
+          <div class="categorie-cta-box">
+            <p class="cta-text">💬 Sună-ne pentru detalii complete despre preț și pachete disponibile!</p>
+            <a href="tel:0744420905" class="btn-categorie btn-call">📞 Sună Acum</a>
+            <a href="#contact" class="btn-categorie btn-contact">✉️ Contactează-ne</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUCTORI -->
+<section id="instructori" class="instructori-section-premium">
+  <div class="container">
+    <div class="section-header-center">
+      <h2 class="section-title-premium">👨‍🏫 Echipa Noastră</h2>
+      <p class="section-subtitle-premium">Instructori profesioniști cu peste 20 ani experiență</p>
+    </div>
+
+    <div class="instructori-grid-premium">
+      <div class="instructor-card-premium">
+        <div class="instructor-image-wrapper">
+          <img src="https://i.imgur.com/miHAgHu.jpeg" alt="Bivol Sergiu" onerror="this.src='https://ui-avatars.com/api/?name=Bivol+Sergiu&size=400&background=dc2626&color=fff&font-size=0.4&bold=true'" />
+        </div>
+        <h3>Bivol Sergiu</h3>
+        <p class="instructor-role">Instructor Principal</p>
+        <p class="instructor-categories">B, B1, BE, C, CE</p>
+        <div class="instructor-rating">⭐⭐⭐⭐⭐ (5.0)</div>
+        <p class="instructor-exp">✅ 350+ elevi instruiți<br/>20+ ani experiență</p>
+      </div>
+
+      <div class="instructor-card-premium">
+        <div class="instructor-image-wrapper">
+          <img src="https://i.imgur.com/N10JK2n.png" alt="Bejinariu Florin" onerror="this.src='https://ui-avatars.com/api/?name=Florin+Bejinariu&size=400&background=dc2626&color=fff&font-size=0.4&bold=true'" />
+        </div>
+        <h3>Bejinariu Florin</h3>
+        <p class="instructor-role">Instructor Categoria B</p>
+        <p class="instructor-categories">B, BE</p>
+        <div class="instructor-rating">⭐⭐⭐⭐⭐ (4.9)</div>
+        <p class="instructor-exp">✅ 280+ elevi instruiți<br/>15 ani experiență</p>
+      </div>
+
+      <div class="instructor-card-premium">
+        <div class="instructor-image-wrapper">
+          <img src="https://i.imgur.com/Mi1pieX.png" alt="Tofan Florin" onerror="this.src='https://ui-avatars.com/api/?name=Florin+Tofan&size=400&background=dc2626&color=fff&font-size=0.4&bold=true'" />
+        </div>
+        <h3>Tofan Florin</h3>
+        <p class="instructor-role">Expert Trasee Urbane</p>
+        <p class="instructor-categories">B, BE</p>
+        <div class="instructor-rating">⭐⭐⭐⭐⭐ (4.8)</div>
+        <p class="instructor-exp">✅ 220+ elevi instruiți<br/>12 ani experiență</p>
+      </div>
+
+      <div class="instructor-card-premium">
+        <div class="instructor-image-wrapper">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop" alt="Radu Matei" onerror="this.src='https://ui-avatars.com/api/?name=Radu+Matei&size=400&background=dc2626&color=fff&font-size=0.4&bold=true'" />
+        </div>
+        <h3>Radu Matei</h3>
+        <p class="instructor-role">Specialist Tineri Șoferi</p>
+        <p class="instructor-categories">B, B1, C</p>
+        <div class="instructor-rating">⭐⭐⭐⭐⭐ (4.9)</div>
+        <p class="instructor-exp">✅ 190+ elevi instruiți<br/>10 ani experiență</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimoniale" class="testimonials-section-premium">
+  <div class="container">
+    <div class="section-header-center">
+      <h2 class="section-title-premium">⭐ Ce Spun Absolvenții</h2>
+      <p class="section-subtitle-premium">Peste 500 de recenzii pozitive</p>
+    </div>
+
+    <!-- Google Reviews Badge -->
+    <div class="google-reviews-badge">
+      <a href="https://www.google.com/maps/place/START+DRIVE+BVL" target="_blank" rel="noopener noreferrer">
+        <svg class="google-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        <div>
+          <strong>START DRIVE BVL</strong>
+          <div>⭐⭐⭐⭐⭐ <span>4.9</span> <span>(500+ recenzii)</span></div>
+        </div>
+      </a>
+    </div>
+
+    <div class="testimonials-grid-premium">
+      <div class="testimonial-card-premium">
+        <div class="testimonial-header">
+          <img src="https://ui-avatars.com/api/?name=Maria+Popescu&size=60&background=dc2626&color=fff" alt="Maria" />
+          <div>
+            <h4>Maria Popescu</h4>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+          </div>
+        </div>
+        <p>"Am promovat din prima! Instructorul Sergiu a fost foarte răbdător și profesionist. Recomand cu încredere!"</p>
+        <span class="date">Acum 2 săptămâni</span>
+      </div>
+
+      <div class="testimonial-card-premium">
+        <div class="testimonial-header">
+          <img src="https://ui-avatars.com/api/?name=Andrei+Ionescu&size=60&background=dc2626&color=fff" alt="Andrei" />
+          <div>
+            <h4>Andrei Ionescu</h4>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+          </div>
+        </div>
+        <p>"Cea mai bună școală din Suceava! Mașini noi, instructori profesioniști. Mulțumesc echipei START DRIVE!"</p>
+        <span class="date">Acum 1 lună</span>
+      </div>
+
+      <div class="testimonial-card-premium">
+        <div class="testimonial-header">
+          <img src="https://ui-avatars.com/api/?name=Elena+Mihai&size=60&background=dc2626&color=fff" alt="Elena" />
+          <div>
+            <h4>Elena Mihai</h4>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+          </div>
+        </div>
+        <p>"Instructorul Florin m-a ajutat să îmi depășesc frica de condus. Acum conduc cu încredere!"</p>
+        <span class="date">Acum 3 săptămâni</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL - PLATĂ în RATE -->
+<section class="cta-final-premium">
+  <div class="container">
+    <div class="cta-content-premium">
+      <h2>🔥 Ofertă Specială - PLATĂ în RATE!</h2>
+      <p>Înscrie-te acum și beneficiezi de <strong>plată în rate fără dobândă</strong> + <strong>-15% reducere</strong> dacă te înscrii până pe 30 noiembrie!</p>
+      <div class="cta-buttons-premium">
+        <a href="#contact" class="btn-cta-premium btn-primary-cta">🚗 Vreau Oferta Acum!</a>
+        <a href="tel:0744420905" class="btn-cta-premium btn-secondary-cta">📞 Sună: 0744 420 905</a>
+      </div>
+      <div class="cta-trust-icons">
+        <span>✓ Fără costuri ascunse</span>
+        <span>✓ Garanție calitate</span>
+        <span>✓ Locuri limitate</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOOGLE MAPS INTEGRATION -->
+<GoogleMap />
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section-premium">
+  <div class="container">
+    <div class="section-header-center">
+      <h2 class="section-title-premium" style="color: white;">📞 Contactează-ne Acum!</h2>
+      <p class="section-subtitle-premium" style="color: rgba(255,255,255,0.8);">Suntem aici să răspundem la toate întrebările tale</p>
+    </div>
+
+    <div class="contact-grid-premium">
+      <div class="contact-info-premium">
+        <h3>Informații de Contact</h3>
+
+        <div class="contact-item-premium">
+          <div class="contact-icon-circle">📞</div>
+          <div>
+            <h4>Telefon</h4>
+            <a href="tel:0744420905">0744 420 905</a>
+            <p>Luni - Sâmbătă: 9:00 - 18:00</p>
+          </div>
+        </div>
+
+        <div class="contact-item-premium">
+          <div class="contact-icon-circle">📍</div>
+          <div>
+            <h4>Adresă</h4>
+            <p>Strada Mărăști, nr. 12<br/>În parcarea la MPO, Suceava</p>
+          </div>
+        </div>
+
+        <div class="contact-item-premium">
+          <div class="contact-icon-circle">🕐</div>
+          <div>
+            <h4>Program</h4>
+            <p>Luni - Vineri: 9:00 - 18:00<br/>Sâmbătă: 9:00 - 14:00</p>
+          </div>
+        </div>
+
+        <div class="offer-box-premium">
+          <h4>🔥 Ofertă Specială!</h4>
+          <p>Înscrie-te până pe <strong>30 Noiembrie</strong> și primești <strong>-15% REDUCERE</strong> + 5 ore gratuite!</p>
+        </div>
+      </div>
+
+      <div class="contact-form-premium">
+        <h3>Trimite-ne un Mesaj</h3>
+        <form>
+          <div class="form-row">
+            <div class="form-group-premium">
+              <label>Nume complet *</label>
+              <input type="text" required placeholder="Ex: Ion Popescu" />
+            </div>
+            <div class="form-group-premium">
+              <label>Telefon *</label>
+              <input type="tel" required placeholder="Ex: 0744 420 905" />
+            </div>
+          </div>
+
+          <div class="form-group-premium">
+            <label>Email</label>
+            <input type="email" placeholder="Ex: ion@email.com" />
+          </div>
+
+          <div class="form-group-premium">
+            <label>Categorie permis *</label>
+            <select required>
+              <option value="">Selectează categoria</option>
+              <option value="B">Categoria B - Autoturisme</option>
+              <option value="B1">Categoria B1 - Cvadricicluri (16 ani)</option>
+              <option value="BE">Categoria BE - Auto cu remorcă</option>
+              <option value="C">Categoria C - Camioane (18 ani)</option>
+              <option value="CE">Categoria CE - TIR-uri</option>
+              <option value="D">Categoria D - Autobuze</option>
+            </select>
+          </div>
+
+          <div class="form-group-premium">
+            <label>Mesaj</label>
+            <textarea rows="4" placeholder="Întrebări sau informații suplimentare..."></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn-premium">🚗 Trimite Cererea</button>
+          <p class="form-note">Te vom contacta în maxim 24 de ore!</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Hero Slideshow
+  let slideIndex = 0;
+  const slides = document.querySelectorAll('.hero-slideshow .slide');
+  
+  function showSlides() {
+    slides.forEach((slide, index) => {
+      slide.classList.remove('active');
+      if (index === slideIndex) {
+        slide.classList.add('active');
+      }
+    });
+    slideIndex = (slideIndex + 1) % slides.length;
+    setTimeout(showSlides, 5000);
+  }
+  
+  if (slides.length > 0) {
+    showSlides();
+  }
+
+  // Stats Counter Animation
+  function animateCounter(element: HTMLElement) {
+    const target = parseInt(element.getAttribute('data-target') || '0');
+    const duration = 2000;
+    const increment = target / (duration / 16);
+    let current = 0;
+
+    const updateCounter = () => {
+      current += increment;
+      if (current < target) {
+        element.textContent = Math.floor(current).toString();
+        requestAnimationFrame(updateCounter);
+      } else {
+        element.textContent = target.toString();
+      }
+    };
+
+    updateCounter();
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const counters = entry.target.querySelectorAll('.stat-number-premium');
+        counters.forEach(counter => animateCounter(counter as HTMLElement));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const statsSection = document.querySelector('.stats-section-premium');
+  if (statsSection) {
+    observer.observe(statsSection);
+  }
+
+  // Fleet Carousel
+  let currentFleetIndex = 0;
+  const fleetCards = document.querySelectorAll('.fleet-card-premium');
+  const fleetDots = document.querySelectorAll('.fleet-dot');
+  const fleetPrevBtn = document.querySelector('.fleet-prev');
+  const fleetNextBtn = document.querySelector('.fleet-next');
+
+  function showFleetCard(index: number) {
+    fleetCards.forEach((card, i) => {
+      card.classList.remove('active');
+      if (i === index) {
+        card.classList.add('active');
+      }
+    });
+
+    fleetDots.forEach((dot, i) => {
+      dot.classList.remove('active');
+      if (i === index) {
+        dot.classList.add('active');
+      }
+    });
+
+    currentFleetIndex = index;
+  }
+
+  function nextFleetCard() {
+    const nextIndex = (currentFleetIndex + 1) % fleetCards.length;
+    showFleetCard(nextIndex);
+  }
+
+  function prevFleetCard() {
+    const prevIndex = (currentFleetIndex - 1 + fleetCards.length) % fleetCards.length;
+    showFleetCard(prevIndex);
+  }
+
+  // Navigation buttons
+  if (fleetNextBtn) {
+    fleetNextBtn.addEventListener('click', nextFleetCard);
+  }
+
+  if (fleetPrevBtn) {
+    fleetPrevBtn.addEventListener('click', prevFleetCard);
+  }
+
+  // Dots navigation
+  fleetDots.forEach((dot, index) => {
+    dot.addEventListener('click', () => showFleetCard(index));
+  });
+
+  // Auto-rotate every 5 seconds
+  setInterval(nextFleetCard, 5000);
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') prevFleetCard();
+    if (e.key === 'ArrowRight') nextFleetCard();
+  });
+
+  // Touch/Swipe support for mobile
+  let fleetTouchStartX = 0;
+  let fleetTouchEndX = 0;
+
+  const fleetCarousel = document.querySelector('.fleet-carousel');
+  if (fleetCarousel) {
+    fleetCarousel.addEventListener('touchstart', (e) => {
+      fleetTouchStartX = e.changedTouches[0].screenX;
+    });
+
+    fleetCarousel.addEventListener('touchend', (e) => {
+      fleetTouchEndX = e.changedTouches[0].screenX;
+      handleFleetSwipe();
+    });
+  }
+
+  function handleFleetSwipe() {
+    if (fleetTouchEndX < fleetTouchStartX - 50) nextFleetCard(); // Swipe left
+    if (fleetTouchEndX > fleetTouchStartX + 50) prevFleetCard(); // Swipe right
+  }
+
+  // Smooth Scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href') || '');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+<Footer />
+<WhatsAppButton />
+
+</MainLayout>

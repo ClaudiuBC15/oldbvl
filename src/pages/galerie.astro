@@ -1,0 +1,886 @@
+---
+import MainLayout from '../layouts/main.astro';
+import TopBar from '../components/TopBar.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import '../styles/driving-school.css';
+---
+
+<MainLayout pageClass="gallery-page">
+<style>
+.gallery-page-hero {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: white;
+  padding: 100px 20px 60px;
+  text-align: center;
+  margin-top: 50px;
+}
+
+.gallery-page-hero h1 {
+  font-size: 48px;
+  font-weight: 800;
+  margin-bottom: 15px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.gallery-page-hero p {
+  font-size: 20px;
+  opacity: 0.95;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.gallery-section {
+  padding: 80px 20px;
+  background: #f9f9f9;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Gallery Layout Alternating */
+.gallery-row {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 40px;
+  margin-bottom: 60px;
+  align-items: start;
+}
+
+.gallery-row.reverse {
+  grid-template-columns: 1fr 400px;
+}
+
+/* Video Card */
+.gallery-video-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 100px;
+  transition: all 0.3s ease;
+}
+
+.gallery-video-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  background: #000;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.video-caption {
+  padding: 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: white;
+}
+
+.video-caption h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.video-caption p {
+  font-size: 14px;
+  opacity: 0.95;
+}
+
+/* Images Grid */
+.gallery-images-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.gallery-image-item {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  background: white;
+}
+
+.gallery-image-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.gallery-image-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-image-item:hover img {
+  transform: scale(1.1);
+}
+
+.image-hover-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(220, 38, 38, 0.9), transparent);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-image-item:hover .image-hover-overlay {
+  opacity: 1;
+}
+
+.image-hover-overlay span {
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+/* Lightbox Modal */
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 10000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.95);
+  animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lightbox.show {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 90%;
+  max-height: 90%;
+  animation: zoomIn 0.4s;
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.lightbox-image {
+  max-width: 100%;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: white;
+  font-size: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  z-index: 10001;
+}
+
+.lightbox-close:hover {
+  background: rgba(220, 38, 38, 0.9);
+  transform: rotate(90deg);
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  color: white;
+  border: none;
+  padding: 20px;
+  cursor: pointer;
+  font-size: 30px;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  z-index: 10001;
+}
+
+.lightbox-nav:hover {
+  background: rgba(220, 38, 38, 0.9);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.lightbox-prev {
+  left: 30px;
+}
+
+.lightbox-next {
+  right: 30px;
+}
+
+.lightbox-counter {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  padding: 12px 30px;
+  border-radius: 50px;
+  z-index: 10001;
+}
+
+/* CTA Section */
+.gallery-cta {
+  text-align: center;
+  padding: 60px 30px;
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  border-radius: 20px;
+  color: white;
+  margin-top: 60px;
+}
+
+.gallery-cta h3 {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.gallery-cta p {
+  font-size: 18px;
+  opacity: 0.95;
+  margin-bottom: 30px;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-gallery {
+  padding: 16px 40px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary-gallery {
+  background: white;
+  color: #dc2626;
+}
+
+.btn-primary-gallery:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+}
+
+.btn-secondary-gallery {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 2px solid white;
+}
+
+.btn-secondary-gallery:hover {
+  background: white;
+  color: #dc2626;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .gallery-row,
+  .gallery-row.reverse {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .gallery-video-card {
+    position: relative;
+    top: 0;
+  }
+
+  .gallery-images-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .gallery-page-hero {
+    padding: 80px 15px 40px;
+  }
+  
+  .gallery-page-hero h1 {
+    font-size: 32px;
+  }
+  
+  .gallery-page-hero p {
+    font-size: 16px;
+  }
+  
+  .gallery-section {
+    padding: 60px 15px;
+  }
+
+  .gallery-images-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .video-wrapper {
+    height: 400px;
+  }
+  
+  .lightbox-nav {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    padding: 15px;
+  }
+  
+  .lightbox-prev {
+    left: 15px;
+  }
+  
+  .lightbox-next {
+    right: 15px;
+  }
+  
+  .lightbox-close {
+    top: 15px;
+    right: 15px;
+    width: 50px;
+    height: 50px;
+    font-size: 40px;
+  }
+  
+  .lightbox-counter {
+    bottom: 20px;
+    font-size: 16px;
+    padding: 10px 24px;
+  }
+  
+  .gallery-cta {
+    padding: 40px 20px;
+  }
+  
+  .gallery-cta h3 {
+    font-size: 24px;
+  }
+  
+  .cta-buttons {
+    flex-direction: column;
+  }
+  
+  .btn-gallery {
+    width: 100%;
+    justify-content: center;
+  }
+}
+</style>
+
+<TopBar />
+<Header />
+
+<!-- Hero -->
+<div class="gallery-page-hero">
+  <h1>📸 Galeria Absolvenților START DRIVE</h1>
+  <p>Peste 500 de elevi fericiți care au promovat examenul de conducere!</p>
+</div>
+
+<!-- Gallery Section -->
+<section class="gallery-section">
+  <div class="container">
+    
+    <!-- ROW 1: Video STÂNGA + Poze DREAPTA -->
+    <div class="gallery-row">
+      <!-- Video 1 -->
+      <div class="gallery-video-card">
+        <div class="video-wrapper">
+          <iframe 
+            src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1351122966348782%2F&show_text=false&width=267&t=0" 
+            style="border:none;overflow:hidden;width:100%;height:100%;" 
+            scrolling="no" 
+            frameborder="0" 
+            allowfullscreen="true" 
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+          </iframe>
+        </div>
+        <div class="video-caption">
+          <h3>🎬 START DRIVE în Acțiune</h3>
+          <p>Vezi atmosfera din școala noastră!</p>
+        </div>
+      </div>
+
+      <!-- Poze partea 1 (prima jumătate) -->
+      <div class="gallery-images-grid">
+        <div class="gallery-image-item" data-index="0">
+          <img src="https://i.imgur.com/a7H0dcY.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="1">
+          <img src="https://i.imgur.com/y7rAASu.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="2">
+          <img src="https://i.imgur.com/TNY8kty.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="3">
+          <img src="https://i.imgur.com/GZrbulS.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="4">
+          <img src="https://i.imgur.com/lL14tcK.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="5">
+          <img src="https://i.imgur.com/5FAerI9.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="6">
+          <img src="https://i.imgur.com/ZPt5cxE.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="7">
+          <img src="https://i.imgur.com/cJRWu2Y.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="8">
+          <img src="https://i.imgur.com/DZ3eM1s.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="9">
+          <img src="https://i.imgur.com/JePRqEz.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="10">
+          <img src="https://i.imgur.com/Gd0aMoy.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="11">
+          <img src="https://i.imgur.com/cF9ZWXA.png" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="12">
+          <img src="https://i.imgur.com/uFXW8u2.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="13">
+          <img src="https://i.imgur.com/ApPMueX.png" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="14">
+          <img src="https://i.imgur.com/WJlCDWZ.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="15">
+          <img src="https://i.imgur.com/qdhYegj.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="16">
+          <img src="https://i.imgur.com/cndivZz.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 2: Poze STÂNGA + Video DREAPTA (REVERSE) -->
+    <div class="gallery-row reverse">
+      <!-- Poze partea 2 (a doua jumătate) -->
+      <div class="gallery-images-grid">
+        <div class="gallery-image-item" data-index="17">
+          <img src="https://i.imgur.com/3tFaVPf.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="18">
+          <img src="https://i.imgur.com/Se6MMLg.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="19">
+          <img src="https://i.imgur.com/L9GzjB4.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="20">
+          <img src="https://i.imgur.com/Za1XeDa.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="21">
+          <img src="https://i.imgur.com/aPTefzn.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="22">
+          <img src="https://i.imgur.com/72WGBYs.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="23">
+          <img src="https://i.imgur.com/ZXM6QrF.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="24">
+          <img src="https://i.imgur.com/DXNPUPS.png" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="25">
+          <img src="https://i.imgur.com/jUKKuy6.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="26">
+          <img src="https://i.imgur.com/IAW2RHa.png" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="27">
+          <img src="https://i.imgur.com/b2OAaS6.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="28">
+          <img src="https://i.imgur.com/MhcAcGD.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="29">
+          <img src="https://i.imgur.com/ahvzfMM.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="30">
+          <img src="https://i.imgur.com/BAk5vSk.png" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="31">
+          <img src="https://i.imgur.com/Ho04b5N.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="32">
+          <img src="https://i.imgur.com/q2FRXub.png" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+        <div class="gallery-image-item" data-index="33">
+          <img src="https://i.imgur.com/FPjwhhh.jpeg" alt="Absolvent START DRIVE" loading="lazy" />
+          <div class="image-hover-overlay">
+            <span>🎉 Promovat!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video 2 -->
+      <div class="gallery-video-card">
+        <div class="video-wrapper">
+          <iframe 
+            src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1091330639783652%2F&show_text=false&width=267&t=0" 
+            style="border:none;overflow:hidden;width:100%;height:100%;" 
+            scrolling="no" 
+            frameborder="0" 
+            allowfullscreen="true" 
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+          </iframe>
+        </div>
+        <div class="video-caption">
+          <h3>🎉 Momente de Succes</h3>
+          <p>Absolvenți fericiți la START DRIVE!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="gallery-cta">
+      <h3>🎓 Alătură-te Comunității START DRIVE!</h3>
+      <p>Peste 500 de absolvenți fericiți ne-au ales. Fii următorul!</p>
+      <div class="cta-buttons">
+        <a href="tel:0744420905" class="btn-gallery btn-primary-gallery">📞 Sună: 0744 420 905</a>
+        <a href="/#contact" class="btn-gallery btn-secondary-gallery">✉️ Trimite Mesaj</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox Modal -->
+<div id="lightbox" class="lightbox">
+  <span class="lightbox-close">&times;</span>
+  <button class="lightbox-nav lightbox-prev">‹</button>
+  <button class="lightbox-nav lightbox-next">›</button>
+  <div class="lightbox-content">
+    <img id="lightboxImage" src="" alt="Galerie START DRIVE" class="lightbox-image" />
+  </div>
+  <div class="lightbox-counter" id="lightboxCounter">1 / 34</div>
+</div>
+
+<script>
+  // Gallery images array - TOATE POZELE
+  const galleryImages = [
+    'https://i.imgur.com/a7H0dcY.jpeg',
+    'https://i.imgur.com/y7rAASu.jpeg',
+    'https://i.imgur.com/TNY8kty.jpeg',
+    'https://i.imgur.com/GZrbulS.jpeg',
+    'https://i.imgur.com/lL14tcK.jpeg',
+    'https://i.imgur.com/5FAerI9.jpeg',
+    'https://i.imgur.com/ZPt5cxE.jpeg',
+    'https://i.imgur.com/cJRWu2Y.jpeg',
+    'https://i.imgur.com/DZ3eM1s.jpeg',
+    'https://i.imgur.com/JePRqEz.jpeg',
+    'https://i.imgur.com/Gd0aMoy.jpeg',
+    'https://i.imgur.com/cF9ZWXA.png',
+    'https://i.imgur.com/uFXW8u2.jpeg',
+    'https://i.imgur.com/ApPMueX.png',
+    'https://i.imgur.com/WJlCDWZ.jpeg',
+    'https://i.imgur.com/qdhYegj.jpeg',
+    'https://i.imgur.com/cndivZz.jpeg',
+    'https://i.imgur.com/3tFaVPf.jpeg',
+    'https://i.imgur.com/Se6MMLg.jpeg',
+    'https://i.imgur.com/L9GzjB4.jpeg',
+    'https://i.imgur.com/Za1XeDa.jpeg',
+    'https://i.imgur.com/aPTefzn.jpeg',
+    'https://i.imgur.com/72WGBYs.jpeg',
+    'https://i.imgur.com/ZXM6QrF.jpeg',
+    'https://i.imgur.com/DXNPUPS.png',
+    'https://i.imgur.com/jUKKuy6.jpeg',
+    'https://i.imgur.com/IAW2RHa.png',
+    'https://i.imgur.com/b2OAaS6.jpeg',
+    'https://i.imgur.com/MhcAcGD.jpeg',
+    'https://i.imgur.com/ahvzfMM.jpeg',
+    'https://i.imgur.com/BAk5vSk.png',
+    'https://i.imgur.com/Ho04b5N.jpeg',
+    'https://i.imgur.com/q2FRXub.png',
+    'https://i.imgur.com/FPjwhhh.jpeg',
+  ];
+
+  let currentImageIndex = 0;
+
+  // Add click listeners to gallery items
+  document.querySelectorAll('.gallery-image-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const index = parseInt(item.getAttribute('data-index') || '0');
+      openLightbox(index);
+    });
+  });
+
+  // Lightbox functionality
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImage = document.getElementById('lightboxImage') as HTMLImageElement;
+  const lightboxCounter = document.getElementById('lightboxCounter');
+  const lightboxClose = document.querySelector('.lightbox-close');
+  const lightboxPrev = document.querySelector('.lightbox-prev');
+  const lightboxNext = document.querySelector('.lightbox-next');
+
+  function openLightbox(index: number) {
+    currentImageIndex = index;
+    updateLightboxImage();
+    if (lightbox) {
+      lightbox.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function closeLightbox() {
+    if (lightbox) {
+      lightbox.classList.remove('show');
+      document.body.style.overflow = 'auto';
+    }
+  }
+
+  function updateLightboxImage() {
+    if (lightboxImage && lightboxCounter) {
+      lightboxImage.src = galleryImages[currentImageIndex];
+      lightboxCounter.textContent = `${currentImageIndex + 1} / ${galleryImages.length}`;
+    }
+  }
+
+  function showNextImage() {
+    currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+    updateLightboxImage();
+  }
+
+  function showPrevImage() {
+    currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+    updateLightboxImage();
+  }
+
+  // Event listeners
+  if (lightboxClose) {
+    lightboxClose.addEventListener('click', closeLightbox);
+  }
+
+  if (lightboxNext) {
+    lightboxNext.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showNextImage();
+    });
+  }
+
+  if (lightboxPrev) {
+    lightboxPrev.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showPrevImage();
+    });
+  }
+
+  // Click outside to close
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+  }
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (lightbox?.classList.contains('show')) {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') showNextImage();
+      if (e.key === 'ArrowLeft') showPrevImage();
+    }
+  });
+
+  // Swipe support for mobile
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  if (lightbox) {
+    lightbox.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+
+    lightbox.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    });
+  }
+
+  function handleSwipe() {
+    if (touchEndX < touchStartX - 50) showNextImage(); // Swipe left
+    if (touchEndX > touchStartX + 50) showPrevImage(); // Swipe right
+  }
+</script>
+
+<Footer />
+<WhatsAppButton />
+
+</MainLayout>

@@ -1,17 +1,14 @@
 ---
-import '../../generated/fonts.css';
-import '../site-components/global.css';
-import '../styles/global.css';
-
 const { pageClass = '' } = Astro.props;
 ---
 
+<!DOCTYPE html>
 <html lang="ro" class={pageClass}>
 <head>
 <meta charset="utf-8" />
 <link rel="icon" type="image/png" href="https://i.imgur.com/pzRXduP.png" />
 <link rel="apple-touch-icon" href="https://i.imgur.com/pzRXduP.png" />
-<meta name="viewport" content="width=device-width" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="generator" content={Astro.generator} />
 <title>Școala de Șoferi Start Drive Suceava - Permis Auto Categorii B, C, CE</title>
 <meta name="description" content="Școala de șoferi Start Drive din Suceava - Cursuri pentru permis auto categorii B, B1, BE, C, CE. Instructori experimentați, mașini moderne, rata de succes 85%. Înscrie-te acum!" />
@@ -28,14 +25,22 @@ const { pageClass = '' } = Astro.props;
 <meta name="twitter:title" content="Școala de Șoferi Start Drive Suceava" />
 <meta name="twitter:description" content="Obține-ți permisul auto cu încredere! Peste 500 de absolvenți fericiți." />
 <meta name="twitter:image" content="https://i.imgur.com/pzRXduP.png" />
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
 </head>
-<!-- Dark mode class injection point - will be replaced with `dark` class based on your site palette -->
 <body class="__DARK_MODE_CLASS__">
 <slot />
 </body>
 </html>
 
 <style is:global>
+@import '../../generated/fonts.css';
+@import '../site-components/global.css';
+@import '../styles/global.css';
+
 /* Page-specific overrides */
 html.splash main { 
 display: flex !important; 
@@ -46,4 +51,11 @@ html.splash ul {
 padding-left: 0 !important; 
 margin: 0 !important; 
 }
+
+/* IMPORTANT: Import driving-school.css DIRECT în <style> pentru prioritate maximă */
+</style>
+
+<!-- Import driving-school.css separat pentru a avea prioritate maximă -->
+<style is:global>
+@import '../styles/driving-school.css';
 </style>

@@ -1,0 +1,409 @@
+---
+// Fleet Carousel Component - 2-3 mașini vizibile, autoplay
+---
+
+<section class="fleet-section-multi">
+  <div class="container">
+    <div class="section-header-center">
+      <h2 class="section-title-premium">🚗 Flota Noastră Modernă</h2>
+      <p class="section-subtitle-premium">Mașinile reale pe care vei învăța să conduci</p>
+    </div>
+
+    <div class="fleet-multi-carousel-wrapper">
+      <!-- Carousel Track -->
+      <div class="fleet-multi-track">
+        <!-- VW T-Roc -->
+        <div class="fleet-multi-card">
+          <div class="fleet-multi-image">
+            <img src="https://i.imgur.com/dxsvS4U.jpeg" alt="Volkswagen T-Roc" loading="lazy" />
+            <span class="fleet-multi-badge badge-premium">PREMIUM</span>
+          </div>
+          <div class="fleet-multi-info">
+            <h3>VW T-Roc</h3>
+            <p class="category">Categoria B</p>
+            <ul class="features">
+              <li>✓ SUV modern 2024</li>
+              <li>✓ ABS + ESP + Airbag</li>
+              <li>✓ Climatizare</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Golf 7 -->
+        <div class="fleet-multi-card">
+          <div class="fleet-multi-image">
+            <img src="https://i.imgur.com/2bjGLbJ.jpeg" alt="Volkswagen Golf 7" loading="lazy" />
+            <span class="fleet-multi-badge badge-popular">POPULAR</span>
+          </div>
+          <div class="fleet-multi-info">
+            <h3>VW Golf 7</h3>
+            <p class="category">Categoria B</p>
+            <ul class="features">
+              <li>✓ Compact și manevrabil</li>
+              <li>✓ Sistem siguranță</li>
+              <li>✓ Ideal pentru începători</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Golf 6 -->
+        <div class="fleet-multi-card">
+          <div class="fleet-multi-image">
+            <img src="https://i.imgur.com/bjnQ0GQ.jpeg" alt="Volkswagen Golf 6" loading="lazy" />
+            <span class="fleet-multi-badge badge-exam">EXAMEN</span>
+          </div>
+          <div class="fleet-multi-info">
+            <h3>VW Golf 6</h3>
+            <p class="category">Categoria B</p>
+            <ul class="features">
+              <li>✓ Mașină examen</li>
+              <li>✓ Fiabilitate maximă</li>
+              <li>✓ Ușor de condus</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Relive B1 -->
+        <div class="fleet-multi-card">
+          <div class="fleet-multi-image">
+            <img src="https://i.imgur.com/pPD7DLq.jpeg" alt="Relive - Categoria B1" loading="lazy" />
+            <span class="fleet-multi-badge badge-young">16 ANI</span>
+          </div>
+          <div class="fleet-multi-info">
+            <h3>Relive (B1)</h3>
+            <p class="category">Categoria B1 - 16 ani</p>
+            <ul class="features">
+              <li>✓ Perfect pentru tineri</li>
+              <li>✓ Cvadriciclu omologat</li>
+              <li>✓ Siguranță sporită</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- VW Tiguan BE -->
+        <div class="fleet-multi-card">
+          <div class="fleet-multi-image">
+            <img src="https://i.imgur.com/YelMohR.jpeg" alt="VW Tiguan cu remorcă" loading="lazy" />
+            <span class="fleet-multi-badge badge-be">BE</span>
+          </div>
+          <div class="fleet-multi-info">
+            <h3>VW Tiguan + Remorcă</h3>
+            <p class="category">Categoria BE</p>
+            <ul class="features">
+              <li>✓ SUV + remorcă</li>
+              <li>✓ Pregătire completă</li>
+              <li>✓ Manevre avansate</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- DAF LF C+CE -->
+        <div class="fleet-multi-card">
+          <div class="fleet-multi-image">
+            <img src="https://i.imgur.com/weVjicm.jpeg" alt="DAF LF cu remorcă" loading="lazy" />
+            <span class="fleet-multi-badge badge-pro">C + CE</span>
+          </div>
+          <div class="fleet-multi-info">
+            <h3>DAF LF + Remorcă</h3>
+            <p class="category">Categorii C și CE</p>
+            <ul class="features">
+              <li>✓ Camion profesional</li>
+              <li>✓ Remorcă pentru CE</li>
+              <li>✓ Carieră în transport</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Dots -->
+      <div class="fleet-multi-dots">
+        <span class="fleet-multi-dot active" data-slide="0"></span>
+        <span class="fleet-multi-dot" data-slide="1"></span>
+        <span class="fleet-multi-dot" data-slide="2"></span>
+        <span class="fleet-multi-dot" data-slide="3"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.fleet-section-multi {
+  padding: 80px 20px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+.fleet-multi-carousel-wrapper {
+  position: relative;
+  max-width: 1200px;
+  margin: 50px auto 0;
+  overflow: hidden;
+  padding: 0 0 60px;
+}
+
+.fleet-multi-track {
+  display: flex;
+  gap: 30px;
+  transition: transform 0.5s ease;
+  padding: 10px;
+}
+
+.fleet-multi-card {
+  min-width: calc(33.333% - 20px);
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.fleet-multi-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(220, 38, 38, 0.2);
+}
+
+.fleet-multi-image {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  overflow: hidden;
+}
+
+.fleet-multi-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.fleet-multi-card:hover .fleet-multi-image img {
+  transform: scale(1.1);
+}
+
+.fleet-multi-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(10px);
+}
+
+.badge-premium {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  color: white;
+}
+
+.badge-popular {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+}
+
+.badge-exam {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+}
+
+.badge-young {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  color: white;
+}
+
+.badge-be {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  color: white;
+}
+
+.badge-pro {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: white;
+}
+
+.fleet-multi-info {
+  padding: 25px;
+}
+
+.fleet-multi-info h3 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1f2937;
+  margin-bottom: 8px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.fleet-multi-info .category {
+  color: #6b7280;
+  font-size: 14px;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.fleet-multi-info .features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.fleet-multi-info .features li {
+  color: #374151;
+  font-size: 14px;
+  line-height: 1.8;
+  padding: 4px 0;
+}
+
+.fleet-multi-dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 40px;
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.fleet-multi-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #d1d5db;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.fleet-multi-dot:hover {
+  background: #9ca3af;
+  transform: scale(1.2);
+}
+
+.fleet-multi-dot.active {
+  background: #dc2626;
+  width: 40px;
+  border-radius: 6px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .fleet-multi-card {
+    min-width: calc(50% - 15px);
+  }
+}
+
+@media (max-width: 768px) {
+  .fleet-section-multi {
+    padding: 60px 15px;
+  }
+
+  .fleet-multi-card {
+    min-width: 85%;
+  }
+
+  .fleet-multi-image {
+    height: 200px;
+  }
+
+  .fleet-multi-info {
+    padding: 20px;
+  }
+
+  .fleet-multi-info h3 {
+    font-size: 19px;
+  }
+}
+</style>
+
+<script>
+  // Fleet Multi-Carousel with Autoplay
+  let currentSlide = 0;
+  const track = document.querySelector('.fleet-multi-track') as HTMLElement;
+  const cards = document.querySelectorAll('.fleet-multi-card');
+  const dots = document.querySelectorAll('.fleet-multi-dot');
+  const totalCards = cards.length;
+  
+  // Get cards per view based on screen width
+  function getCardsPerView() {
+    if (window.innerWidth >= 1024) return 3;
+    if (window.innerWidth >= 768) return 2;
+    return 1;
+  }
+
+  function updateCarousel() {
+    const cardsPerView = getCardsPerView();
+    const cardWidth = cards[0]?.clientWidth || 0;
+    const gap = 30;
+    const offset = -(currentSlide * (cardWidth + gap));
+    
+    if (track) {
+      track.style.transform = `translateX(${offset}px)`;
+    }
+
+    // Update dots
+    dots.forEach((dot, index) => {
+      dot.classList.toggle('active', index === currentSlide);
+    });
+  }
+
+  function nextSlide() {
+    const cardsPerView = getCardsPerView();
+    const maxSlide = Math.max(0, totalCards - cardsPerView);
+    currentSlide = (currentSlide + 1) > maxSlide ? 0 : currentSlide + 1;
+    updateCarousel();
+  }
+
+  function goToSlide(index: number) {
+    const cardsPerView = getCardsPerView();
+    const maxSlide = Math.max(0, totalCards - cardsPerView);
+    currentSlide = Math.min(index, maxSlide);
+    updateCarousel();
+  }
+
+  // Dots click handlers
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => goToSlide(index));
+  });
+
+  // Autoplay every 4 seconds
+  setInterval(nextSlide, 4000);
+
+  // Handle window resize
+  let resizeTimeout: number;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = window.setTimeout(() => {
+      updateCarousel();
+    }, 200);
+  });
+
+  // Touch/Swipe support
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  if (track) {
+    track.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+
+    track.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    });
+  }
+
+  function handleSwipe() {
+    if (touchEndX < touchStartX - 50) {
+      nextSlide();
+    }
+    if (touchEndX > touchStartX + 50) {
+      const cardsPerView = getCardsPerView();
+      const maxSlide = Math.max(0, totalCards - cardsPerView);
+      currentSlide = currentSlide > 0 ? currentSlide - 1 : maxSlide;
+      updateCarousel();
+    }
+  }
+
+  // Initial render
+  updateCarousel();
+</script>

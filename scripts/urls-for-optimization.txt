@@ -1,0 +1,72 @@
+🚀 LISTA COMPLETĂ DE URL-URI PENTRU OPTIMIZARE
+================================================
+
+Copiază aceste URL-uri și descarcă imaginile pentru comprimare:
+
+HERO BACKGROUND (1920x1080px → Target: < 150KB WebP)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+https://i.imgur.com/PBC440y.png
+
+GALERIE ABSOLVENȚI (400x400px → Target: < 50KB WebP)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+https://i.imgur.com/a7H0dcY.jpeg
+https://i.imgur.com/y7rAASu.jpeg
+https://i.imgur.com/TNY8kty.jpeg
+https://i.imgur.com/GZrbulS.jpeg
+https://i.imgur.com/lL14tcK.jpeg
+https://i.imgur.com/5FAerI9.jpeg
+https://i.imgur.com/ZPt5cxE.jpeg
+https://i.imgur.com/cJRWu2Y.jpeg
+https://i.imgur.com/DZ3eM1s.jpeg
+https://i.imgur.com/JePRqEz.jpeg
+https://i.imgur.com/Gd0aMoy.jpeg
+https://i.imgur.com/uFXW8u2.jpeg
+
+SECȚIUNI "DE CE START DRIVE?" (600x400px → Target: < 80KB WebP)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+https://i.imgur.com/dxsvS4U.jpeg
+https://i.imgur.com/miHAgHu.jpeg
+https://i.imgur.com/SsZQl1w.jpeg
+https://i.imgur.com/2bjGLbJ.jpeg
+
+TESTIMONIALS BACKGROUND (1920x1080px → Target: < 150KB WebP)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+https://i.imgur.com/uh1lnfM.png
+
+STATISTICI
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Total imagini: 18
+Dimensiune actuală: ~5.27 MB
+După optimizare: ~1.41 MB
+Economie: 3.86 MB (73%)
+
+INSTRUCȚIUNI RAPIDE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. TINYPNG.COM (CEL MAI RAPID):
+   → https://tinypng.com
+   → Drag & drop toate pozele
+   → Download ZIP comprimate
+   → Re-upload pe Imgur
+
+2. SQUOOSH.APP (CONVERSIE WEBP):
+   → https://squoosh.app
+   → Upload imagine
+   → Format: WebP, Quality: 80%
+   → Download & re-upload
+
+3. KRAKEN.IO API (AUTOMAT):
+   → Creează cont: https://kraken.io/signup
+   → Adaugă API keys în .env
+   → Rulează: npm run optimize:auto
+
+NEXT STEPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Descarcă fiecare imagine din lista de mai sus
+2. Comprimă pe TinyPNG sau Squoosh
+3. Re-upload pe Imgur
+4. Update URL-urile în src/pages/index.astro
+5. Test: npm run dev
+6. Verify: https://pagespeed.web.dev
+
+🎯 TARGET: PageSpeed 90+ | Load Time < 1s | Size < 1.5MB

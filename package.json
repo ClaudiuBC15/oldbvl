@@ -8,7 +8,9 @@
     "build": "astro build && cp .assetsignore dist/.assetsignore",
     "preview": "astro build && wrangler dev",
     "astro": "astro",
-    "cf-typegen": "wrangler types"
+    "cf-typegen": "wrangler types",
+    "optimize:report": "node scripts/optimize-images.cjs",
+    "optimize:auto": "node scripts/optimize-with-api.cjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "12.6.7",

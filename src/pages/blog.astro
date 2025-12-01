@@ -1,0 +1,747 @@
+---
+import MainLayout from '../layouts/main.astro';
+import TopBar from '../components/TopBar.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+---
+
+<MainLayout pageClass="blog-news-page">
+
+<TopBar />
+<Header />
+
+<!-- Hero Section -->
+<section class="blog-hero">
+  <div class="container">
+    <h1>📰 Știri & Informații</h1>
+    <p>Află cele mai importante noutăți despre permisul auto și siguranța rutieră</p>
+  </div>
+</section>
+
+<!-- Blog Content -->
+<section class="blog-content-section">
+  <div class="container">
+    
+    <!-- Articol 1 -->
+    <article class="news-article">
+      <div class="article-meta">
+        <span class="article-category">🎯 Sfaturi Examen</span>
+        <span class="article-date">26 Noiembrie 2024</span>
+      </div>
+      <h2 class="article-title">10 Sfaturi pentru a Trece Examenul din Prima</h2>
+      <p class="article-excerpt">
+        Obținerea permisului de conducere din prima încercare este visul oricărui cursant. La START DRIVE, avem o rată de succes de 85% tocmai pentru că aplicăm aceste sfaturi esențiale...
+      </p>
+      <a href="#" class="read-more-btn" onclick="openArticle(1); return false;">Citește articolul →</a>
+    </article>
+
+    <hr class="article-divider" />
+
+    <!-- Articol 2 -->
+    <article class="news-article">
+      <div class="article-meta">
+        <span class="article-category">💪 Psihologie</span>
+        <span class="article-date">25 Noiembrie 2024</span>
+      </div>
+      <h2 class="article-title">Cum să Depășești Frica de Condus</h2>
+      <p class="article-excerpt">
+        Frica de condus (amaxofobie) este mai comună decât crezi! Peste 30% dintre cursanți experimentează anxietate legată de condus, mai ales în primele etape. Vestea bună? Poate fi depășită complet!
+      </p>
+      <a href="#" class="read-more-btn" onclick="openArticle(2); return false;">Citește articolul →</a>
+    </article>
+
+    <hr class="article-divider" />
+
+    <!-- Articol 3 -->
+    <article class="news-article">
+      <div class="article-meta">
+        <span class="article-category">🚗 Examen</span>
+        <span class="article-date">24 Noiembrie 2024</span>
+      </div>
+      <h2 class="article-title">Ce Trebuie să Știi despre Examenul Practic</h2>
+      <p class="article-excerpt">
+        Examenul practic este momentul adevărului! După săptămâni de pregătire, iată tot ce trebuie să știi pentru a-l trece cu succes. Ghid complet cu toate detaliile importante...
+      </p>
+      <a href="#" class="read-more-btn" onclick="openArticle(3); return false;">Citește articolul →</a>
+    </article>
+
+    <hr class="article-divider" />
+
+    <!-- Articol 4 -->
+    <article class="news-article">
+      <div class="article-meta">
+        <span class="article-category">📋 Categorii</span>
+        <span class="article-date">23 Noiembrie 2024</span>
+      </div>
+      <h2 class="article-title">Diferența între Categoria B și BE</h2>
+      <p class="article-excerpt">
+        Confuzia între categoriile B și BE este foarte comună. În acest ghid complet, vei înțelege exact diferențele și care este categoria potrivită pentru nevoile tale...
+      </p>
+      <a href="#" class="read-more-btn" onclick="openArticle(4); return false;">Citește articolul →</a>
+    </article>
+
+    <hr class="article-divider" />
+
+    <!-- Articol 5 -->
+    <article class="news-article">
+      <div class="article-meta">
+        <span class="article-category">🎓 Ghid</span>
+        <span class="article-date">22 Noiembrie 2024</span>
+      </div>
+      <h2 class="article-title">Cum să Alegi Școala de Șoferi Potrivită</h2>
+      <p class="article-excerpt">
+        Alegerea școlii de șoferi este una dintre cele mai importante decizii înainte de a obține permisul. O școală bună înseamnă diferența dintre un șofer pregătit și unul care abia trece examenul...
+      </p>
+      <a href="#" class="read-more-btn" onclick="openArticle(5); return false;">Citește articolul →</a>
+    </article>
+
+    <hr class="article-divider" />
+
+    <!-- Articol 6 -->
+    <article class="news-article">
+      <div class="article-meta">
+        <span class="article-category">⚠️ Erori Comune</span>
+        <span class="article-date">20 Noiembrie 2024</span>
+      </div>
+      <h2 class="article-title">Top 10 Greșeli ale Șoferilor Începători</h2>
+      <p class="article-excerpt">
+        Șoferii începători fac adesea aceleași greșeli. Iată cele mai comune și cum să le eviți pentru a deveni un șofer mai sigur și mai responsabil...
+      </p>
+      <a href="#" class="read-more-btn" onclick="openArticle(6); return false;">Citește articolul →</a>
+    </article>
+
+    <!-- CTA Final -->
+    <div class="blog-cta">
+      <h3>🚗 Gata să Începi?</h3>
+      <p>Înscrie-te la START DRIVE și promovează examenul din prima!</p>
+      <a href="/#contact" class="cta-button">Contactează-ne Acum</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- Article Modal -->
+<div id="articleModal" class="modal-overlay">
+  <div class="modal-content-box">
+    <button class="modal-close-btn" onclick="closeArticle()">&times;</button>
+    <div id="modalArticleContent"></div>
+  </div>
+</div>
+
+<Footer />
+<WhatsAppButton />
+
+</MainLayout>
+
+<style>
+/* ========== BLOG HERO ========== */
+.blog-hero {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: white;
+  padding: 120px 20px 60px;
+  text-align: center;
+  margin-top: 50px;
+}
+
+.blog-hero h1 {
+  font-size: 48px;
+  font-weight: 900;
+  margin-bottom: 15px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.blog-hero p {
+  font-size: 20px;
+  opacity: 0.95;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ========== BLOG CONTENT ========== */
+.blog-content-section {
+  padding: 80px 20px;
+  background: #ffffff;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.news-article {
+  padding: 40px 0;
+}
+
+.article-meta {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.article-category {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: white;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.article-date {
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.article-title {
+  font-size: 32px;
+  font-weight: 900;
+  color: #1f2937;
+  margin-bottom: 20px;
+  font-family: 'Montserrat', sans-serif;
+  line-height: 1.3;
+  transition: color 0.3s ease;
+}
+
+.news-article:hover .article-title {
+  color: #dc2626;
+}
+
+.article-excerpt {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #4b5563;
+  margin-bottom: 25px;
+}
+
+.read-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #dc2626;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  padding: 12px 30px;
+  border: 2px solid #dc2626;
+  border-radius: 50px;
+}
+
+.read-more-btn:hover {
+  background: #dc2626;
+  color: white;
+  transform: translateX(5px);
+}
+
+.article-divider {
+  border: none;
+  border-top: 2px solid #e5e7eb;
+  margin: 40px 0;
+}
+
+/* ========== BLOG CTA ========== */
+.blog-cta {
+  text-align: center;
+  padding: 60px 40px;
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  border-radius: 20px;
+  margin-top: 60px;
+}
+
+.blog-cta h3 {
+  font-size: 32px;
+  font-weight: 900;
+  color: #1f2937;
+  margin-bottom: 15px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.blog-cta p {
+  font-size: 18px;
+  color: #4b5563;
+  margin-bottom: 30px;
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 18px 45px;
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(220, 38, 38, 0.3);
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(220, 38, 38, 0.4);
+}
+
+/* ========== MODAL ========== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 10000;
+  overflow-y: auto;
+  padding: 40px 20px;
+}
+
+.modal-overlay.show {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content-box {
+  background: white;
+  border-radius: 20px;
+  padding: 50px;
+  max-width: 900px;
+  width: 100%;
+  position: relative;
+  margin: 40px 0;
+  animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: #f3f4f6;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 32px;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close-btn:hover {
+  background: #dc2626;
+  color: white;
+  transform: rotate(90deg);
+}
+
+#modalArticleContent h2 {
+  font-size: 36px;
+  font-weight: 900;
+  color: #1f2937;
+  margin-bottom: 30px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+#modalArticleContent h3 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #dc2626;
+  margin: 40px 0 20px;
+}
+
+#modalArticleContent p {
+  font-size: 17px;
+  line-height: 1.9;
+  color: #374151;
+  margin-bottom: 20px;
+}
+
+#modalArticleContent ul,
+#modalArticleContent ol {
+  margin-left: 30px;
+  margin-bottom: 20px;
+}
+
+#modalArticleContent li {
+  margin-bottom: 12px;
+  line-height: 1.8;
+  color: #374151;
+}
+
+#modalArticleContent strong {
+  color: #1f2937;
+  font-weight: 700;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .blog-hero {
+    padding: 100px 20px 40px;
+  }
+
+  .blog-hero h1 {
+    font-size: 32px;
+  }
+
+  .blog-hero p {
+    font-size: 16px;
+  }
+
+  .blog-content-section {
+    padding: 60px 20px;
+  }
+
+  .article-title {
+    font-size: 24px;
+  }
+
+  .article-excerpt {
+    font-size: 15px;
+  }
+
+  .modal-content-box {
+    padding: 30px 20px;
+    margin: 20px 0;
+  }
+
+  #modalArticleContent h2 {
+    font-size: 28px;
+  }
+
+  #modalArticleContent h3 {
+    font-size: 20px;
+  }
+
+  #modalArticleContent p {
+    font-size: 15px;
+  }
+
+  .blog-cta {
+    padding: 40px 20px;
+  }
+
+  .blog-cta h3 {
+    font-size: 24px;
+  }
+
+  .blog-cta p {
+    font-size: 16px;
+  }
+}
+</style>
+
+<script>
+// Articles data
+const articles = {
+  1: {
+    title: '10 Sfaturi pentru a Trece Examenul din Prima',
+    content: `
+      <h2>10 Sfaturi pentru a Trece Examenul din Prima</h2>
+      <p><strong>1. Pregătește-te Temeinic pentru Teoria Auto</strong><br/>
+      Dedică minimum 30 de minute pe zi pentru a învăța regulile de circulație. Folosește aplicații mobile pentru a rezolva teste chestionare în orice moment liber.</p>
+
+      <p><strong>2. Maximizează Orele Practice de Condus</strong><br/>
+      Fii atent la fiecare detaliu și pune întrebări instructorului despre orice nelămurire. Nu există întrebări stupide!</p>
+
+      <p><strong>3. Simulează Examenul Real</strong><br/>
+      Rezolvă teste complete de 26 de întrebări în 30 de minute, exact ca la examen.</p>
+
+      <p><strong>4. Odihnește-te Suficient</strong><br/>
+      O noapte de somn odihnitor (7-8 ore) este esențială pentru concentrare și reflexe bune.</p>
+
+      <p><strong>5. Ajunge cu 30 de Minute Înainte</strong><br/>
+      Evită stresul ajungând devreme - ai timp să te obișnuiești cu mediul și să te relaxezi.</p>
+
+      <p><strong>6. Citește Cu Atenție Fiecare Întrebare</strong><br/>
+      Nu te grăbi! Ai timp suficient să parcurgi toate întrebările.</p>
+
+      <p><strong>7. Verifică Oglinzile Constant</strong><br/>
+      Inspectorul va observa dacă verifici oglinzile retrovizoare și punctele moarte.</p>
+
+      <p><strong>8. Respectă Limita de Viteză</strong><br/>
+      E mai bine să conduci cu 5 km/h sub limită decât să o depășești chiar și cu 1 km/h.</p>
+
+      <p><strong>9. Comunică cu Inspectorul</strong><br/>
+      Fii politicos și calm - un "Bună ziua" și un ton respectuos creează o primă impresie pozitivă.</p>
+
+      <p><strong>10. Ai Încredere în Pregătirea Ta</strong><br/>
+      Nu te gândi la eșec - gândirea pozitivă contează enorm! Ai parcurs toate orele necesare, ești pregătit!</p>
+
+      <p style="margin-top: 30px; text-align: center;">
+        <a href="/#contact" style="color: #dc2626; font-weight: 700; font-size: 18px;">📞 Contactează START DRIVE pentru Pregătire Completă →</a>
+      </p>
+    `
+  },
+  2: {
+    title: 'Cum să Depășești Frica de Condus',
+    content: `
+      <h2>Cum să Depășești Frica de Condus</h2>
+      <p>Frica de condus (amaxofobie) este mai comună decât crezi! Peste 30% dintre cursanți experimentează anxietate legată de condus. Vestea bună? Poate fi depășită complet!</p>
+
+      <h3>De Ce Apare Frica de Condus?</h3>
+      <ul>
+        <li>Lipsa experienței și teama de necunoscut</li>
+        <li>Experiențe negative anterioare</li>
+        <li>Presiunea de a performa perfect</li>
+        <li>Teamă de a face greșeli în trafic</li>
+      </ul>
+
+      <h3>Tehnici Dovedite pentru Depășirea Fricii</h3>
+      
+      <p><strong>1. Tehnica Respirației Profunde</strong><br/>
+      Înainte de a porni mașina, inspiră profund pe nas timp de 4 secunde, ține aerul 4 secunde, expiră pe gură 6 secunde. Repetă de 5 ori.</p>
+
+      <p><strong>2. Expunerea Graduală</strong><br/>
+      Începe cu statul în mașina oprită, apoi pornește motorul fără să mergi, apoi condus pe drum gol, și treptat crește dificultatea.</p>
+
+      <p><strong>3. Vizualizarea Pozitivă</strong><br/>
+      Închide ochii și vizualizează-te conducând cu încredere, executând manevre perfect, simțindu-te relaxat și în control. Fă acest exercițiu 10 minute în fiecare seară.</p>
+
+      <p><strong>4. Instructor Răbdător și Empatic</strong><br/>
+      La START DRIVE, toți instructorii noștri sunt formați să lucreze cu cursanți anxioși. Nu te vor grăbi niciodată!</p>
+
+      <p style="margin-top: 30px; text-align: center;">
+        <a href="tel:0744420905" style="color: #dc2626; font-weight: 700; font-size: 18px;">📞 Sună-ne: 0744 420 905 →</a>
+      </p>
+    `
+  },
+  3: {
+    title: 'Ce Trebuie să Știi despre Examenul Practic',
+    content: `
+      <h2>Ce Trebuie să Știi despre Examenul Practic</h2>
+      <p>Examenul practic este momentul adevărului! După săptămâni de pregătire, iată tot ce trebuie să știi pentru a-l trece cu succes.</p>
+
+      <h3>Structura Examenului</h3>
+      <p>Examenul se împarte în două probe distincte:</p>
+
+      <p><strong>1. Proba de Abilități (Poligonul)</strong><br/>
+      Durata: 5-10 minute. Se evaluează execuția corectă a unor manevre specifice:</p>
+      <ul>
+        <li>Parcarea laterală (parcare în linie)</li>
+        <li>Parcarea perpendiculară</li>
+        <li>Oprirea și pornirea în rampă</li>
+        <li>Întoarcerea în spații restrânse</li>
+        <li>Mersul înapoi pe linie dreaptă</li>
+      </ul>
+
+      <p><strong>2. Proba de Circulație (Traseu Urban)</strong><br/>
+      Durata: 25-30 minute. Se evaluează comportamentul tău în trafic real.</p>
+
+      <h3>Ce Verifică Inspectorul?</h3>
+      <ul>
+        <li><strong>Observarea traficului:</strong> Verificări constante în oglinzi</li>
+        <li><strong>Poziționarea pe carosabil:</strong> Centrat pe bandă</li>
+        <li><strong>Viteza:</strong> Respectarea limitelor (FĂRĂ depășiri!)</li>
+        <li><strong>Semnalizarea:</strong> Cu minimum 3 secunde înainte</li>
+        <li><strong>Prioritățile:</strong> Respectarea semnelor și pietonilor</li>
+      </ul>
+
+      <h3>Greșeli Eliminatorii</h3>
+      <ul>
+        <li>Provocarea unui accident</li>
+        <li>Neacordarea priorității pietonilor</li>
+        <li>Depășirea vitezei cu peste 10 km/h</li>
+        <li>Trecerea pe roșu la semafor</li>
+        <li>Nerespectarea semnului STOP</li>
+      </ul>
+
+      <p style="margin-top: 30px; text-align: center;">
+        <a href="/#contact" style="color: #dc2626; font-weight: 700; font-size: 18px;">🚗 Pregătește-te cu START DRIVE - 85% Rată de Succes! →</a>
+      </p>
+    `
+  },
+  4: {
+    title: 'Diferența între Categoria B și BE',
+    content: `
+      <h2>Diferența între Categoria B și BE</h2>
+      
+      <h3>Categoria B</h3>
+      <p><strong>Ce poți conduce:</strong></p>
+      <ul>
+        <li>Autoturisme cu MMA max 3.500 kg</li>
+        <li>Max 8+1 locuri pe scaune</li>
+        <li>Remorcă ușoară cu MMA max 750 kg</li>
+      </ul>
+
+      <h3>Categoria BE</h3>
+      <p><strong>Ce poți conduce SUPLIMENTAR:</strong></p>
+      <ul>
+        <li>Ansambluri auto + remorcă cu MMA totală între 3.500-7.000 kg</li>
+        <li>Remorci cu MMA peste 750 kg</li>
+        <li>Rulote mari, remorci pentru echipamente</li>
+      </ul>
+
+      <h3>Condiții pentru BE</h3>
+      <ul>
+        <li>Trebuie să deții deja Categoria B</li>
+        <li>Vârstă minimă: 18 ani</li>
+        <li>Școlarizare: 10 ore teorie + 15 ore practică</li>
+        <li>Examen: Doar practic (poligon + traseu)</li>
+      </ul>
+
+      <h3>Ai nevoie de BE dacă:</h3>
+      <ul>
+        <li>Deții o rulotă mare (peste 1.500 kg)</li>
+        <li>Tractezi regulat remorci pentru afacere</li>
+        <li>Transporți bărci sau echipamente grele</li>
+        <li>Planifici călătorii lungi cu rulotă</li>
+      </ul>
+
+      <p style="margin-top: 30px; text-align: center;">
+        <a href="/#contact" style="color: #dc2626; font-weight: 700; font-size: 18px;">📞 Contactează-ne pentru Consultanță Gratuită →</a>
+      </p>
+    `
+  },
+  5: {
+    title: 'Cum să Alegi Școala de Șoferi Potrivită',
+    content: `
+      <h2>Cum să Alegi Școala de Șoferi Potrivită</h2>
+      
+      <h3>10 Criterii Esențiale</h3>
+
+      <p><strong>1. Rata de Promovabilitate</strong><br/>
+      Întreabă: "Care este procentul de absolvenți care promovează din prima?"<br/>
+      Standard bun: 70-75% | Excelent: 80-90% (START DRIVE: 85%!)</p>
+
+      <p><strong>2. Experiența Instructorilor</strong><br/>
+      Minim 5 ani experiență, ideal 6+ ani. Verifică dacă sunt certificați ISCIR.</p>
+
+      <p><strong>3. Starea Mașinilor</strong><br/>
+      Ideal mașini din ultimii 5 ani, cu ABS, ESP, airbag-uri și AC.</p>
+
+      <p><strong>4. Program Flexibil</strong><br/>
+      Ore dimineața, seara, weekend? Politică clară de anulare?</p>
+
+      <p><strong>5. Transparența Costurilor</strong><br/>
+      Preț clar, detaliat, cu toate costurile incluse. Opțiuni de plată în rate?</p>
+
+      <p><strong>6. Recenzii și Reputație</strong><br/>
+      Verifică Google Reviews - minim 50+ recenzii, medie 4.5+</p>
+
+      <p><strong>7. Locația și Accesibilitatea</strong><br/>
+      Cât de departe? Instructorul vine la tine?</p>
+
+      <p><strong>8. Suport pentru Examen</strong><br/>
+      Te însoțesc la examen? Oferă pregătire specifică?</p>
+
+      <p><strong>9. Materiale Didactice</strong><br/>
+      Manual actualizat, platformă online pentru teste, videoclipuri?</p>
+
+      <p><strong>10. "Vibe-ul" General</strong><br/>
+      Cum ești tratat? Instructorii par prietenoși sau stresați?</p>
+
+      <h3>De Ce START DRIVE?</h3>
+      <ul>
+        <li>✅ 85% rată de promovare din prima</li>
+        <li>✅ 6 ani experiență instructori certificați</li>
+        <li>✅ Mașini moderne 2024</li>
+        <li>✅ Program ultra-flexibil</li>
+        <li>✅ PLATĂ în RATE fără dobândă</li>
+        <li>✅ 500+ absolvenți fericiți</li>
+        <li>✅ Instructorul vine la tine</li>
+      </ul>
+
+      <p style="margin-top: 30px; text-align: center;">
+        <a href="tel:0744420905" style="color: #dc2626; font-weight: 700; font-size: 18px;">📞 Sună Acum: 0744 420 905 →</a>
+      </p>
+    `
+  },
+  6: {
+    title: 'Top 10 Greșeli ale Șoferilor Începători',
+    content: `
+      <h2>Top 10 Greșeli ale Șoferilor Începători</h2>
+      
+      <p><strong>1. Neglijarea oglinzilor retrovizoare</strong><br/>
+      Verifică constant oglinzile pentru a fi conștient de traficul din jurul tău. Fă-o la fiecare 5-8 secunde!</p>
+
+      <p><strong>2. Viteză inadecvată</strong><br/>
+      Respectă întotdeauna limitele de viteză și adaptează viteza la condițiile de drum. Mai bine mai încet decât prea repede!</p>
+
+      <p><strong>3. Distanță insuficientă față de vehiculul din față</strong><br/>
+      Păstrează mereu o distanță de siguranță (regulă: 2 secunde în condiții normale, 4 secunde pe ploaie).</p>
+
+      <p><strong>4. Nefolosirea semnalizării</strong><br/>
+      Semnalizează întotdeauna intenția de a schimba direcția sau banda - cu minimum 3 secunde înainte!</p>
+
+      <p><strong>5. Distragerea atenției</strong><br/>
+      Nu folosi telefonul în timpul conducerii! Nici măcar "rapid" pentru un mesaj.</p>
+
+      <p><strong>6. Frânare bruscă</strong><br/>
+      Anticipează și frânează treptat. Frânarea bruscă îi sperie pe ceilalți șoferi și poate cauza accidente.</p>
+
+      <p><strong>7. Nerespectarea priorităților</strong><br/>
+      Cedează întotdeauna prioritatea când trebuie - mai bine 2 secunde în plus decât un accident!</p>
+
+      <p><strong>8. Schimbarea benzii fără verificare</strong><br/>
+      Verifică ÎNTOTDEAUNA punctul mort înainte de a schimba banda. Oglinzile nu arată tot!</p>
+
+      <p><strong>9. Panică în situații neprevăzute</strong><br/>
+      Rămâi calm! Panica duce la decizii greșite. Respiră și gândește logic.</p>
+
+      <p><strong>10. Încredere excesivă</strong><br/>
+      Nu deveni prea încrezător prea repede. Experiența vine cu timpul - condus defensiv întotdeauna!</p>
+
+      <p style="margin-top: 30px; text-align: center;">
+        <a href="/#contact" style="color: #dc2626; font-weight: 700; font-size: 18px;">🚗 Învață Corect de la Început cu START DRIVE →</a>
+      </p>
+    `
+  }
+};
+
+function openArticle(id) {
+  const modal = document.getElementById('articleModal');
+  const content = document.getElementById('modalArticleContent');
+  
+  if (articles[id]) {
+    content.innerHTML = articles[id].content;
+    modal.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function closeArticle() {
+  const modal = document.getElementById('articleModal');
+  modal.classList.remove('show');
+  document.body.style.overflow = 'auto';
+}
+
+// Close modal on Escape
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeArticle();
+  }
+});
+
+// Close modal on outside click
+document.getElementById('articleModal').addEventListener('click', (e) => {
+  if (e.target.id === 'articleModal') {
+    closeArticle();
+  }
+});
+</script>
+
+</MainLayout>
