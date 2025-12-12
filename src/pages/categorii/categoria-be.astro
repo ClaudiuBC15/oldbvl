@@ -26,7 +26,7 @@ import WhatsAppButton from '../../components/WhatsAppButton.astro';
       <div class="hero-stats-mini">
         <div class="stat-mini"><span class="icon">🎯</span><span>Necesită Permis B</span></div>
         <div class="stat-mini"><span class="icon">📅</span><span>3-4 Săptămâni</span></div>
-        <div class="stat-mini"><span class="icon">⭐</span><span>Doar Examen Practic</span></div>
+        <div class="stat-mini"><span class="icon">⭐</span><span>Examen Teoretic & Practic</span></div>
       </div>
     </div>
   </div>
@@ -50,7 +50,7 @@ import WhatsAppButton from '../../components/WhatsAppButton.astro';
             <div class="info-box-small">
               <span class="icon-big">📚</span>
               <h4>Teorie</h4>
-              <p><strong>15 ore</strong></p>
+              <p><strong>10 ore</strong></p>
             </div>
             <div class="info-box-small">
               <span class="icon-big">⏱️</span>
@@ -67,7 +67,7 @@ import WhatsAppButton from '../../components/WhatsAppButton.astro';
             <div class="step-header">
               <span class="step-number">1</span>
               <h3>Legislație Rutieră</h3>
-              <span class="step-duration">15 ore</span>
+              <span class="step-duration">10 ore</span>
             </div>
             <div class="step-content">
               <ul>
@@ -82,7 +82,7 @@ import WhatsAppButton from '../../components/WhatsAppButton.astro';
             <div class="step-header">
               <span class="step-number">2</span>
               <h3>Ore Practică</h3>
-              <span class="step-duration">20 ore</span>
+              <span class="step-duration">10 ore</span>
             </div>
             <div class="step-content">
               <ul>
@@ -100,13 +100,13 @@ import WhatsAppButton from '../../components/WhatsAppButton.astro';
         <div class="sticky-form-wrapper">
           <div class="price-card">
             <div class="price-header">
-              <h3>💰 Cere Ofertă</h3>
+              <h3>🎄 Ofertă Crăciun</h3>
               <p>Contactează-ne pentru detalii!</p>
             </div>
             <div class="price-features">
               <div class="feature-check">✓ Plată în RATE</div>
-              <div class="feature-check">✓ -15% până pe 30 Nov</div>
-              <div class="feature-check">✓ Doar examen practic</div>
+              <div class="feature-check">✓ -200 LEI până pe 27 Dec</div>
+              <div class="feature-check">✓ Examen teoretic & practic</div>
             </div>
             <a href="tel:0744420905" class="btn-price-call">📞 Sună: 0744 420 905</a>
           </div>
@@ -140,7 +140,6 @@ import WhatsAppButton from '../../components/WhatsAppButton.astro';
 </MainLayout>
 
 <style>
-/* ========== ICOANE PNG TRANSPARENTE - DOAR ÎN BADGE ========== */
 .categoria-icon-img {
   width: 28px;
   height: 28px;
@@ -155,7 +154,6 @@ import WhatsAppButton from '../../components/WhatsAppButton.astro';
   transform: rotate(5deg) scale(1.1);
 }
 
-/* ========== HERO CATEGORIA ========== */
 .hero-categoria {
   position: relative;
   height: 400px;
@@ -245,7 +243,6 @@ import WhatsAppButton from '../../components/WhatsAppButton.astro';
   font-size: 24px;
 }
 
-/* ========== 2 COLUMNS LAYOUT ========== */
 .content-categoria {
   padding: 80px 0;
   background: #f8f9fa;
@@ -263,7 +260,6 @@ import WhatsAppButton from '../../components/WhatsAppButton.astro';
   padding: 0 20px;
 }
 
-/* LEFT COLUMN */
 .content-left {
   display: flex;
   flex-direction: column;
@@ -296,7 +292,6 @@ import WhatsAppButton from '../../components/WhatsAppButton.astro';
   font-weight: 700;
 }
 
-/* Info Boxes Row */
 .info-boxes-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -331,7 +326,6 @@ import WhatsAppButton from '../../components/WhatsAppButton.astro';
   margin: 0;
 }
 
-/* Program Steps */
 .program-step {
   margin-bottom: 25px;
   border-radius: 15px;
@@ -401,7 +395,6 @@ import WhatsAppButton from '../../components/WhatsAppButton.astro';
   line-height: 1.6;
 }
 
-/* ========== RIGHT COLUMN - STICKY ========== */
 .content-right {
   position: relative;
 }
@@ -414,7 +407,6 @@ import WhatsAppButton from '../../components/WhatsAppButton.astro';
   gap: 20px;
 }
 
-/* Price Card */
 .price-card {
   background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
   color: white;
@@ -469,7 +461,6 @@ import WhatsAppButton from '../../components/WhatsAppButton.astro';
   box-shadow: 0 8px 20px rgba(0,0,0,0.2);
 }
 
-/* Form Card */
 .form-card {
   background: white;
   border-radius: 20px;
@@ -496,8 +487,7 @@ import WhatsAppButton from '../../components/WhatsAppButton.astro';
   margin-bottom: 8px;
 }
 
-.quick-form input,
-.quick-form textarea {
+.quick-form input {
   width: 100%;
   padding: 12px 15px;
   border: 2px solid #e5e7eb;
@@ -506,8 +496,7 @@ import WhatsAppButton from '../../components/WhatsAppButton.astro';
   transition: all 0.3s ease;
 }
 
-.quick-form input:focus,
-.quick-form textarea:focus {
+.quick-form input:focus {
   outline: none;
   border-color: #dc2626;
 }
@@ -531,7 +520,6 @@ import WhatsAppButton from '../../components/WhatsAppButton.astro';
   box-shadow: 0 8px 20px rgba(220,38,38,0.3);
 }
 
-/* ========== RESPONSIVE ========== */
 @media (max-width: 1024px) {
   .content-grid-categoria {
     grid-template-columns: 1fr;

@@ -1,0 +1,14 @@
+name = "bvlauto"
+compatibility_date = "2024-12-01"
+
+# Pages Configuration
+pages_build_output_dir = "dist"
+
+# KV Namespace pentru submissions (opțional - trebuie creat în Cloudflare Dashboard)
+# [[kv_namespaces]]
+# binding = "CONTACT_SUBMISSIONS"
+# id = "YOUR_KV_NAMESPACE_ID"
+
+# Email Workers (opțional - trebuie configurat Email Routing în Cloudflare)
+# [send_email]
+# binding = "EMAIL"

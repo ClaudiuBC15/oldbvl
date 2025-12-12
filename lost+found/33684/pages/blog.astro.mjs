@@ -1,0 +1,36 @@
+globalThis.process ??= {}; globalThis.process.env ??= {};
+import { e as createComponent, l as renderComponent, n as renderScript, r as renderTemplate, m as maybeRenderHead } from '../chunks/astro/server_BZ9jkM_5.mjs';
+import { $ as $$Main } from '../chunks/main_QAM_r1Z8.mjs';
+import { $ as $$TopBar, a as $$Header, b as $$Footer, c as $$WhatsAppButton } from '../chunks/WhatsAppButton_BEPK0IBW.mjs';
+/* empty css                                */
+export { renderers } from '../renderers.mjs';
+
+const $$Blog = createComponent(($$result, $$props, $$slots) => {
+  return renderTemplate`${renderComponent($$result, "MainLayout", $$Main, { "pageClass": "blog-news-page", "data-astro-cid-ijnerlr2": true }, { "default": ($$result2) => renderTemplate` ${renderComponent($$result2, "TopBar", $$TopBar, { "data-astro-cid-ijnerlr2": true })} ${renderComponent($$result2, "Header", $$Header, { "data-astro-cid-ijnerlr2": true })}  ${maybeRenderHead()}<section class="blog-hero" data-astro-cid-ijnerlr2> <div class="container" data-astro-cid-ijnerlr2> <h1 data-astro-cid-ijnerlr2>📰 Știri & Informații</h1> <p data-astro-cid-ijnerlr2>Află cele mai importante noutăți despre permisul auto și siguranța rutieră</p> </div> </section>  <section class="blog-content-section" data-astro-cid-ijnerlr2> <div class="container" data-astro-cid-ijnerlr2> <!-- Articol 1 --> <article class="news-article" data-astro-cid-ijnerlr2> <div class="article-meta" data-astro-cid-ijnerlr2> <span class="article-category" data-astro-cid-ijnerlr2>🎯 Sfaturi Examen</span> <span class="article-date" data-astro-cid-ijnerlr2>26 Noiembrie 2024</span> </div> <h2 class="article-title" data-astro-cid-ijnerlr2>10 Sfaturi pentru a Trece Examenul din Prima</h2> <p class="article-excerpt" data-astro-cid-ijnerlr2>
+Obținerea permisului de conducere din prima încercare este visul oricărui cursant. La START DRIVE, avem o rată de succes de 85% tocmai pentru că aplicăm aceste sfaturi esențiale...
+</p> <a href="#" class="read-more-btn" onclick="openArticle(1); return false;" data-astro-cid-ijnerlr2>Citește articolul →</a> </article> <hr class="article-divider" data-astro-cid-ijnerlr2> <!-- Articol 2 --> <article class="news-article" data-astro-cid-ijnerlr2> <div class="article-meta" data-astro-cid-ijnerlr2> <span class="article-category" data-astro-cid-ijnerlr2>💪 Psihologie</span> <span class="article-date" data-astro-cid-ijnerlr2>25 Noiembrie 2024</span> </div> <h2 class="article-title" data-astro-cid-ijnerlr2>Cum să Depășești Frica de Condus</h2> <p class="article-excerpt" data-astro-cid-ijnerlr2>
+Frica de condus (amaxofobie) este mai comună decât crezi! Peste 30% dintre cursanți experimentează anxietate legată de condus, mai ales în primele etape. Vestea bună? Poate fi depășită complet!
+</p> <a href="#" class="read-more-btn" onclick="openArticle(2); return false;" data-astro-cid-ijnerlr2>Citește articolul →</a> </article> <hr class="article-divider" data-astro-cid-ijnerlr2> <!-- Articol 3 --> <article class="news-article" data-astro-cid-ijnerlr2> <div class="article-meta" data-astro-cid-ijnerlr2> <span class="article-category" data-astro-cid-ijnerlr2>🚗 Examen</span> <span class="article-date" data-astro-cid-ijnerlr2>24 Noiembrie 2024</span> </div> <h2 class="article-title" data-astro-cid-ijnerlr2>Ce Trebuie să Știi despre Examenul Practic</h2> <p class="article-excerpt" data-astro-cid-ijnerlr2>
+Examenul practic este momentul adevărului! După săptămâni de pregătire, iată tot ce trebuie să știi pentru a-l trece cu succes. Ghid complet cu toate detaliile importante...
+</p> <a href="#" class="read-more-btn" onclick="openArticle(3); return false;" data-astro-cid-ijnerlr2>Citește articolul →</a> </article> <hr class="article-divider" data-astro-cid-ijnerlr2> <!-- Articol 4 --> <article class="news-article" data-astro-cid-ijnerlr2> <div class="article-meta" data-astro-cid-ijnerlr2> <span class="article-category" data-astro-cid-ijnerlr2>📋 Categorii</span> <span class="article-date" data-astro-cid-ijnerlr2>23 Noiembrie 2024</span> </div> <h2 class="article-title" data-astro-cid-ijnerlr2>Diferența între Categoria B și BE</h2> <p class="article-excerpt" data-astro-cid-ijnerlr2>
+Confuzia între categoriile B și BE este foarte comună. În acest ghid complet, vei înțelege exact diferențele și care este categoria potrivită pentru nevoile tale...
+</p> <a href="#" class="read-more-btn" onclick="openArticle(4); return false;" data-astro-cid-ijnerlr2>Citește articolul →</a> </article> <hr class="article-divider" data-astro-cid-ijnerlr2> <!-- Articol 5 --> <article class="news-article" data-astro-cid-ijnerlr2> <div class="article-meta" data-astro-cid-ijnerlr2> <span class="article-category" data-astro-cid-ijnerlr2>🎓 Ghid</span> <span class="article-date" data-astro-cid-ijnerlr2>22 Noiembrie 2024</span> </div> <h2 class="article-title" data-astro-cid-ijnerlr2>Cum să Alegi Școala de Șoferi Potrivită</h2> <p class="article-excerpt" data-astro-cid-ijnerlr2>
+Alegerea școlii de șoferi este una dintre cele mai importante decizii înainte de a obține permisul. O școală bună înseamnă diferența dintre un șofer pregătit și unul care abia trece examenul...
+</p> <a href="#" class="read-more-btn" onclick="openArticle(5); return false;" data-astro-cid-ijnerlr2>Citește articolul →</a> </article> <hr class="article-divider" data-astro-cid-ijnerlr2> <!-- Articol 6 --> <article class="news-article" data-astro-cid-ijnerlr2> <div class="article-meta" data-astro-cid-ijnerlr2> <span class="article-category" data-astro-cid-ijnerlr2>⚠️ Erori Comune</span> <span class="article-date" data-astro-cid-ijnerlr2>20 Noiembrie 2024</span> </div> <h2 class="article-title" data-astro-cid-ijnerlr2>Top 10 Greșeli ale Șoferilor Începători</h2> <p class="article-excerpt" data-astro-cid-ijnerlr2>
+Șoferii începători fac adesea aceleași greșeli. Iată cele mai comune și cum să le eviți pentru a deveni un șofer mai sigur și mai responsabil...
+</p> <a href="#" class="read-more-btn" onclick="openArticle(6); return false;" data-astro-cid-ijnerlr2>Citește articolul →</a> </article> <!-- CTA Final --> <div class="blog-cta" data-astro-cid-ijnerlr2> <h3 data-astro-cid-ijnerlr2>🚗 Gata să Începi?</h3> <p data-astro-cid-ijnerlr2>Înscrie-te la START DRIVE și promovează examenul din prima!</p> <a href="/#contact" class="cta-button" data-astro-cid-ijnerlr2>Contactează-ne Acum</a> </div> </div> </section>  <div id="articleModal" class="modal-overlay" data-astro-cid-ijnerlr2> <div class="modal-content-box" data-astro-cid-ijnerlr2> <button class="modal-close-btn" onclick="closeArticle()" data-astro-cid-ijnerlr2>&times;</button> <div id="modalArticleContent" data-astro-cid-ijnerlr2></div> </div> </div> ${renderComponent($$result2, "Footer", $$Footer, { "data-astro-cid-ijnerlr2": true })} ${renderComponent($$result2, "WhatsAppButton", $$WhatsAppButton, { "data-astro-cid-ijnerlr2": true })} ` })}  ${renderScript($$result, "/app/src/pages/blog.astro?astro&type=script&index=0&lang.ts")} `;
+}, "/app/src/pages/blog.astro", void 0);
+
+const $$file = "/app/src/pages/blog.astro";
+const $$url = "/blog";
+
+const _page = /*#__PURE__*/Object.freeze(/*#__PURE__*/Object.defineProperty({
+  __proto__: null,
+  default: $$Blog,
+  file: $$file,
+  url: $$url
+}, Symbol.toStringTag, { value: 'Module' }));
+
+const page = () => _page;
+
+export { page };

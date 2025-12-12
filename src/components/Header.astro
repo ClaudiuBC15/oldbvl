@@ -1,23 +1,22 @@
 ---
-// Header Component - START DRIVE
+// Header Component - START DRIVE - LOGO TRANSPARENT ÎN MENIU MOBIL
 ---
 
 <!-- Header -->
 <header class="header">
 <nav class="nav-container">
-<a href="/" class="logo" style="display: flex !important; align-items: center !important; gap: 15px !important;">
+<a href="/" class="logo">
 <img 
   src="https://i.imgur.com/pzRXduP.png" 
   alt="Start Drive BVL Logo - Școală de Șoferi Suceava" 
   class="logo-image"
-  style="display: block !important; height: 110px !important; width: auto !important; object-fit: contain !important;"
   width="110"
   height="110"
   loading="eager"
 />
 </a>
 
-<div class="nav-right">
+<div class="nav-right" id="navRight">
 <ul class="nav-menu" id="navMenu">
 <li><a href="/#home" class="smooth-scroll-link">Acasă</a></li>
 
@@ -51,128 +50,124 @@
 </nav>
 </header>
 
-<!-- CURSOR AURORA EFFECT - OUTSIDE HEADER -->
+<!-- CURSOR AURORA EFFECT - DESKTOP ONLY -->
 <div class="cursor-glow" id="cursorGlow"></div>
 
 <style>
-/* Header Styling */
+/* ========== HEADER STYLING ========== */
 .header {
-  position: sticky !important;
-  top: 0 !important;
-  z-index: 1000 !important;
-  background: white !important;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08) !important;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 
 .nav-container {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  padding: 15px 60px !important;
-  max-width: 1600px !important;
-  margin: 0 auto !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 60px;
+  max-width: 1600px;
+  margin: 0 auto;
+  position: relative;
 }
 
 .logo {
-  display: flex !important;
-  align-items: center !important;
-  gap: 15px !important;
-  text-decoration: none !important;
-  z-index: 9999 !important;
-  cursor: pointer !important;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-decoration: none;
+  z-index: 1001;
+  position: relative;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
 }
 
 .logo-image {
-  display: block !important;
-  height: 110px !important;
-  width: auto !important;
-  max-width: none !important;
-  object-fit: contain !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  filter: drop-shadow(0 0 10px rgba(220, 38, 38, 0.5)) !important;
-  animation: logoBounce 2s ease-in-out infinite !important;
-  transition: all 0.3s ease !important;
+  display: block;
+  height: 110px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(220, 38, 38, 0.5));
+  animation: logoBounce 2s ease-in-out infinite;
+  transition: all 0.3s ease;
 }
 
 @keyframes logoBounce {
-  0%, 100% { 
-    transform: translateY(0) rotate(0deg); 
-  }
-  50% { 
-    transform: translateY(-10px) rotate(3deg); 
-  }
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
 }
 
 .logo:hover .logo-image {
-  filter: drop-shadow(0 0 20px rgba(220, 38, 38, 0.8)) !important;
-  animation: none !important;
-  transform: scale(1.15) rotate(5deg) !important;
+  filter: drop-shadow(0 0 20px rgba(220, 38, 38, 0.8));
+  animation: none;
+  transform: scale(1.15) rotate(5deg);
 }
 
 .nav-right {
-  display: flex !important;
-  align-items: center !important;
-  gap: 15px !important;
+  display: flex;
+  align-items: center;
+  gap: 15px;
 }
 
 .nav-menu {
-  display: flex !important;
-  gap: 12px !important;
-  list-style: none !important;
-  align-items: center !important;
-  margin: 0 !important;
-  padding: 0 !important;
+  display: flex;
+  gap: 12px;
+  list-style: none;
+  align-items: center;
+  margin: 0;
+  padding: 0;
 }
 
 .nav-menu li {
-  list-style: none !important;
-  position: relative !important;
+  list-style: none;
+  position: relative;
 }
 
-/* ✨ TAB-URI PREMIUM MĂRIRE 18px ✨ */
+/* ✨ TAB-URI PREMIUM ✨ */
 .nav-menu a {
-  color: #1f2937 !important;
-  text-decoration: none !important;
-  padding: 14px 26px !important;
-  font-weight: 700 !important;
-  font-size: 18px !important;
-  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  letter-spacing: 0.5px !important;
-  border-radius: 50px !important;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
-  white-space: nowrap !important;
-  display: block !important;
-  position: relative !important;
-  overflow: hidden !important;
+  color: #1f2937;
+  text-decoration: none;
+  padding: 14px 26px;
+  font-weight: 700;
+  font-size: 18px;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: 0.5px;
+  border-radius: 50px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  display: block;
+  position: relative;
+  overflow: hidden;
 }
 
 .nav-menu a::before {
-  content: '' !important;
-  position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  background: linear-gradient(135deg, rgba(220,38,38,0.1), rgba(185,28,28,0.15)) !important;
-  opacity: 0 !important;
-  transition: opacity 0.4s ease !important;
-  border-radius: 50px !important;
-  z-index: -1 !important;
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(220,38,38,0.1), rgba(185,28,28,0.15));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  border-radius: 50px;
+  z-index: -1;
 }
 
 .nav-menu a:hover {
-  background: linear-gradient(135deg, rgba(220,38,38,0.12), rgba(185,28,28,0.08)) !important;
-  color: #dc2626 !important;
-  transform: translateY(-2px) scale(1.05) !important;
-  box-shadow: 0 8px 20px rgba(220,38,38,0.15) !important;
+  background: linear-gradient(135deg, rgba(220,38,38,0.12), rgba(185,28,28,0.08));
+  color: #dc2626;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(220,38,38,0.15);
 }
 
 .nav-menu a:hover::before {
-  opacity: 1 !important;
+  opacity: 1;
 }
 
-/* 🎁 BUTON CTA CRĂCIUN - AURIU */
+/* 🔔 BUTON CTA CRĂCIUN - SWING LIN CA UN CEAS 🔔 */
 .cta-btn {
   background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%) !important;
   color: #0f5132 !important;
@@ -182,175 +177,202 @@
   font-size: 18px !important;
   box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4) !important;
   border: 3px solid rgba(255, 255, 255, 0.3) !important;
-  position: relative !important;
-  overflow: hidden !important;
+  animation: swingBell 3.5s ease-in-out infinite;
+  transform-origin: center center;
+  position: relative;
+}
+
+@keyframes swingBell {
+  0%, 100% { 
+    transform: rotate(0deg); 
+  }
+  15% { 
+    transform: rotate(3deg); 
+  }
+  30% { 
+    transform: rotate(-3deg); 
+  }
+  45% { 
+    transform: rotate(2deg); 
+  }
+  60% { 
+    transform: rotate(-2deg); 
+  }
+  75% { 
+    transform: rotate(1deg); 
+  }
+  90% { 
+    transform: rotate(0deg); 
+  }
 }
 
 .cta-btn::before {
-  content: '' !important;
-  position: absolute !important;
-  top: 0 !important;
-  left: -100% !important;
-  width: 100% !important;
-  height: 100% !important;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent) !important;
-  transition: left 0.6s ease !important;
-}
-
-.cta-btn:hover::before {
-  left: 100% !important;
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+  transition: left 0.6s ease;
 }
 
 .cta-btn:hover {
   background: linear-gradient(135deg, #ffed4e 0%, #ffd700 100%) !important;
-  transform: translateY(-5px) scale(1.08) !important;
+  transform: scale(1.05) rotate(0deg) !important;
   box-shadow: 0 12px 35px rgba(255, 215, 0, 0.6) !important;
   border-color: rgba(255, 255, 255, 0.5) !important;
+  animation: none !important;
+}
+
+.cta-btn:hover::before {
+  left: 100%;
 }
 
 /* ========== DROPDOWN MENU PREMIUM ========== */
 .dropdown-menu-item {
-  position: relative !important;
+  position: relative;
 }
 
 .dropdown-toggle {
-  display: flex !important;
-  align-items: center !important;
-  gap: 6px !important;
-  cursor: pointer !important;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
 }
 
 .dropdown-arrow {
-  font-size: 12px !important;
-  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  font-size: 12px;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .dropdown-menu-item:hover .dropdown-arrow {
-  transform: rotate(180deg) !important;
+  transform: rotate(180deg);
 }
 
 .dropdown-submenu {
-  position: absolute !important;
-  top: calc(100% + 10px) !important;
-  left: 0 !important;
-  background: white !important;
-  border-radius: 20px !important;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.15) !important;
-  padding: 12px !important;
-  margin-top: 0 !important;
-  min-width: 260px !important;
-  opacity: 0 !important;
-  visibility: hidden !important;
-  transform: translateY(-15px) scale(0.95) !important;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
-  z-index: 1000 !important;
-  list-style: none !important;
-  border: 1px solid rgba(0,0,0,0.06) !important;
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  padding: 12px;
+  margin-top: 0;
+  min-width: 260px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-15px) scale(0.95);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1000;
+  list-style: none;
+  border: 1px solid rgba(0,0,0,0.06);
 }
 
 .dropdown-menu-item:hover .dropdown-submenu {
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: translateY(0) scale(1) !important;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
 }
 
 .dropdown-submenu li {
-  list-style: none !important;
-  margin-bottom: 4px !important;
+  list-style: none;
+  margin-bottom: 4px;
 }
 
 .dropdown-submenu li:last-child {
-  margin-bottom: 0 !important;
+  margin-bottom: 0;
 }
 
 .dropdown-submenu a {
-  padding: 14px 20px !important;
-  color: #1f2937 !important;
-  font-size: 16px !important;
-  font-weight: 600 !important;
-  display: flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-  border-radius: 12px !important;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-  background: transparent !important;
+  padding: 14px 20px;
+  color: #1f2937;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: transparent;
 }
 
 .dropdown-submenu a:hover {
-  background: linear-gradient(135deg, rgba(220,38,38,0.1), rgba(185,28,28,0.08)) !important;
-  color: #dc2626 !important;
-  transform: translateX(6px) !important;
-  box-shadow: 0 4px 12px rgba(220,38,38,0.1) !important;
+  background: linear-gradient(135deg, rgba(220,38,38,0.1), rgba(185,28,28,0.08));
+  color: #dc2626;
+  transform: translateX(6px);
+  box-shadow: 0 4px 12px rgba(220,38,38,0.1);
 }
 
-/* ========== CURSOR AURORA GLOW EFFECT ========== */
+/* ========== CURSOR AURORA GLOW EFFECT (DESKTOP ONLY) ========== */
 .cursor-glow {
-  position: fixed !important;
-  width: 400px !important;
-  height: 400px !important;
-  border-radius: 50% !important;
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
   background: radial-gradient(
     circle, 
     rgba(220,38,38,0.18) 0%, 
     rgba(220,38,38,0.12) 25%, 
     rgba(185,28,28,0.08) 50%,
     transparent 75%
-  ) !important;
-  pointer-events: none !important;
-  z-index: 9999 !important;
-  transform: translate(-50%, -50%) !important;
-  opacity: 0 !important;
-  transition: opacity 0.5s ease !important;
-  mix-blend-mode: multiply !important;
-  filter: blur(50px) !important;
+  );
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  mix-blend-mode: multiply;
+  filter: blur(50px);
 }
 
 .cursor-glow.active {
-  opacity: 1 !important;
+  opacity: 1;
 }
 
 .mobile-menu-toggle {
-  display: none !important;
-  flex-direction: column !important;
-  gap: 6px !important;
-  cursor: pointer !important;
-  z-index: 9999 !important;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  z-index: 1001;
+  position: relative;
 }
 
 .mobile-menu-toggle span {
-  display: block !important;
-  width: 28px !important;
-  height: 3px !important;
-  background: #333 !important;
-  border-radius: 3px !important;
-  transition: all 0.3s ease !important;
+  display: block;
+  width: 28px;
+  height: 3px;
+  background: #333;
+  border-radius: 3px;
+  transition: all 0.3s ease;
 }
 
 .mobile-menu-toggle.active span:nth-child(1) {
-  transform: rotate(45deg) translate(8px, 8px) !important;
+  transform: rotate(45deg) translate(8px, 8px);
 }
 
 .mobile-menu-toggle.active span:nth-child(2) {
-  opacity: 0 !important;
+  opacity: 0;
 }
 
 .mobile-menu-toggle.active span:nth-child(3) {
-  transform: rotate(-45deg) translate(8px, -8px) !important;
+  transform: rotate(-45deg) translate(8px, -8px);
 }
 
-/* Mobile Responsive */
+/* ========== RESPONSIVE - TABLET ========== */
 @media (max-width: 1024px) {
   .nav-container {
-    padding: 12px 30px !important;
+    padding: 12px 30px;
   }
   
   .nav-menu {
-    gap: 8px !important;
+    gap: 8px;
   }
   
   .nav-menu a {
-    font-size: 16px !important;
-    padding: 12px 22px !important;
+    font-size: 16px;
+    padding: 12px 22px;
   }
   
   .cta-btn {
@@ -359,100 +381,135 @@
   }
 }
 
+/* ========== RESPONSIVE - MOBILE ========== */
 @media (max-width: 768px) {
   .nav-container {
-    padding: 12px 20px !important;
+    padding: 12px 20px;
   }
   
+  /* LOGO MAI MIC PE MOBIL */
   .logo-image {
-    height: 75px !important;
+    height: 70px !important;
+  }
+  
+  /* LOGO TRANSPARENT CÂND MENIU ACTIV */
+  .nav-right.active ~ .logo {
+    opacity: 0.25 !important;
+    pointer-events: none;
   }
   
   .mobile-menu-toggle {
-    display: flex !important;
+    display: flex;
   }
   
+  /* HIDE CURSOR GLOW ON MOBILE */
+  .cursor-glow {
+    display: none;
+  }
+  
+  /* MENIU MOBILE */
   .nav-right {
-    position: fixed !important;
-    top: 70px !important;
-    left: -100% !important;
-    width: 100% !important;
-    height: calc(100vh - 70px) !important;
-    background: white !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    padding: 20px !important;
-    gap: 20px !important;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
-    transition: left 0.3s ease !important;
-    overflow-y: auto !important;
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100vh;
+    background: white;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 100px 20px 20px 20px;
+    gap: 0;
+    box-shadow: 2px 0 12px rgba(0,0,0,0.1);
+    transition: left 0.3s ease;
+    overflow-y: auto;
+    z-index: 1000;
   }
   
   .nav-right.active {
-    left: 0 !important;
+    left: 0;
   }
   
   .nav-menu {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    width: 100% !important;
-    gap: 0 !important;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    gap: 0;
   }
   
   .nav-menu li {
-    width: 100% !important;
-    border-bottom: 1px solid #f0f0f0 !important;
+    width: 100%;
+    border-bottom: 1px solid #f0f0f0;
   }
   
   .nav-menu a {
-    display: block !important;
-    width: 100% !important;
-    padding: 16px 20px !important;
-    font-size: 16px !important;
+    display: block;
+    width: 100%;
+    padding: 16px 20px;
+    font-size: 16px;
+    border-radius: 0;
   }
   
   .cta-btn {
-    margin-top: 10px !important;
-    text-align: center !important;
+    margin-top: 10px;
+    text-align: center;
     font-size: 16px !important;
+    border-radius: 50px !important;
   }
 
+  /* DROPDOWN MOBILE */
   .dropdown-menu-item {
-    width: 100% !important;
+    width: 100%;
   }
 
   .dropdown-submenu {
-    position: relative !important;
-    top: 0 !important;
-    left: 0 !important;
-    box-shadow: none !important;
-    margin: 0 !important;
-    padding: 0 0 0 20px !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    transform: none !important;
-    background: #f9fafb !important;
-    border-radius: 0 !important;
-    max-height: 0 !important;
-    overflow: hidden !important;
-    transition: max-height 0.3s ease !important;
+    position: relative;
+    top: 0;
+    left: 0;
+    box-shadow: none;
+    margin: 0;
+    padding: 0 0 0 20px;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    background: #f9fafb;
+    border-radius: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
   }
 
   .dropdown-menu-item.active .dropdown-submenu {
-    max-height: 500px !important;
+    max-height: 500px;
   }
 
   .dropdown-submenu a {
-    padding: 12px 16px !important;
-    font-size: 14px !important;
+    padding: 12px 16px;
+    font-size: 14px;
   }
 
   .dropdown-arrow {
-    margin-left: auto !important;
+    margin-left: auto;
   }
+}
 
-  .cursor-glow {
-    display: none !important;
+/* ========== RESPONSIVE - SMALL MOBILE ========== */
+@media (max-width: 480px) {
+  .logo-image {
+    height: 60px !important;
+  }
+  
+  .nav-right {
+    padding: 80px 15px 15px 15px;
+  }
+  
+  .nav-menu a {
+    font-size: 15px;
+    padding: 14px 16px;
+  }
+  
+  .cta-btn {
+    font-size: 15px !important;
+    padding: 14px 28px !important;
   }
 }
 </style>
@@ -460,18 +517,28 @@
 <script>
 // Mobile Menu Toggle
 const mobileMenuToggle = document.getElementById('mobileMenuToggle');
-const navRight = document.querySelector('.nav-right');
+const navRight = document.getElementById('navRight');
+const logo = document.querySelector('.logo');
 
 if (mobileMenuToggle && navRight) {
   mobileMenuToggle.addEventListener('click', () => {
     mobileMenuToggle.classList.toggle('active');
     navRight.classList.toggle('active');
+    
+    // Previne scroll-ul pe body când meniul e deschis
+    if (navRight.classList.contains('active')) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
   });
 
+  // Close menu când click pe link (except dropdown toggle)
   document.querySelectorAll('.nav-menu a:not(.dropdown-toggle)').forEach(link => {
     link.addEventListener('click', () => {
       mobileMenuToggle.classList.remove('active');
       navRight.classList.remove('active');
+      document.body.style.overflow = '';
     });
   });
 }
@@ -485,55 +552,65 @@ document.addEventListener('DOMContentLoaded', () => {
       if (window.innerWidth <= 768) {
         e.preventDefault();
         const parent = toggle.closest('.dropdown-menu-item');
+        
+        // Close alte dropdowns
+        document.querySelectorAll('.dropdown-menu-item').forEach(item => {
+          if (item !== parent) {
+            item.classList.remove('active');
+          }
+        });
+        
         parent.classList.toggle('active');
       }
     });
   });
 });
 
-// ✨ CURSOR AURORA GLOW EFFECT ✨
-const cursorGlow = document.getElementById('cursorGlow');
-let mouseX = 0;
-let mouseY = 0;
-let currentX = 0;
-let currentY = 0;
+// ✨ CURSOR AURORA GLOW EFFECT (DESKTOP ONLY) ✨
+if (window.innerWidth > 768) {
+  const cursorGlow = document.getElementById('cursorGlow');
+  let mouseX = 0;
+  let mouseY = 0;
+  let currentX = 0;
+  let currentY = 0;
 
-document.addEventListener('mousemove', (e) => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
-  
-  if (cursorGlow) {
-    cursorGlow.classList.add('active');
-  }
-});
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    
+    if (cursorGlow) {
+      cursorGlow.classList.add('active');
+    }
+  });
 
-function animateGlow() {
-  currentX += (mouseX - currentX) * 0.15;
-  currentY += (mouseY - currentY) * 0.15;
-  
-  if (cursorGlow) {
-    cursorGlow.style.left = currentX + 'px';
-    cursorGlow.style.top = currentY + 'px';
+  function animateGlow() {
+    currentX += (mouseX - currentX) * 0.15;
+    currentY += (mouseY - currentY) * 0.15;
+    
+    if (cursorGlow) {
+      cursorGlow.style.left = currentX + 'px';
+      cursorGlow.style.top = currentY + 'px';
+    }
+    
+    requestAnimationFrame(animateGlow);
   }
-  
-  requestAnimationFrame(animateGlow);
+
+  if (cursorGlow) {
+    animateGlow();
+  }
+
+  document.addEventListener('mouseleave', () => {
+    if (cursorGlow) {
+      cursorGlow.classList.remove('active');
+    }
+  });
+
+  document.addEventListener('mouseenter', () => {
+    if (cursorGlow) {
+      cursorGlow.classList.add('active');
+    }
+  });
 }
-
-if (cursorGlow) {
-  animateGlow();
-}
-
-document.addEventListener('mouseleave', () => {
-  if (cursorGlow) {
-    cursorGlow.classList.remove('active');
-  }
-});
-
-document.addEventListener('mouseenter', () => {
-  if (cursorGlow) {
-    cursorGlow.classList.add('active');
-  }
-});
 
 // Smooth Scroll Function
 document.addEventListener('DOMContentLoaded', () => {
@@ -567,24 +644,5 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
-});
-
-// Hide top bar on scroll
-let lastScroll = 0;
-const topBar = document.querySelector('.top-bar');
-const header = document.querySelector('.header');
-
-window.addEventListener('scroll', () => {
-  const currentScroll = window.pageYOffset;
-  
-  if (currentScroll > 50) {
-    if (topBar) topBar.classList.add('hidden');
-    if (header) header.classList.add('scrolled');
-  } else {
-    if (topBar) topBar.classList.remove('hidden');
-    if (header) header.classList.remove('scrolled');
-  }
-  
-  lastScroll = currentScroll;
 });
 </script>

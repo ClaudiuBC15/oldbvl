@@ -33,7 +33,7 @@ import WhatsAppButton from '../components/WhatsAppButton.astro';
       <p class="article-excerpt">
         Obținerea permisului de conducere din prima încercare este visul oricărui cursant. La START DRIVE, avem o rată de succes de 85% tocmai pentru că aplicăm aceste sfaturi esențiale...
       </p>
-      <a href="#" class="read-more-btn" onclick="openArticle(1); return false;">Citește articolul →</a>
+      <button class="read-more-btn" data-article="1">Citește articolul →</button>
     </article>
 
     <hr class="article-divider" />
@@ -48,7 +48,7 @@ import WhatsAppButton from '../components/WhatsAppButton.astro';
       <p class="article-excerpt">
         Frica de condus (amaxofobie) este mai comună decât crezi! Peste 30% dintre cursanți experimentează anxietate legată de condus, mai ales în primele etape. Vestea bună? Poate fi depășită complet!
       </p>
-      <a href="#" class="read-more-btn" onclick="openArticle(2); return false;">Citește articolul →</a>
+      <button class="read-more-btn" data-article="2">Citește articolul →</button>
     </article>
 
     <hr class="article-divider" />
@@ -63,7 +63,7 @@ import WhatsAppButton from '../components/WhatsAppButton.astro';
       <p class="article-excerpt">
         Examenul practic este momentul adevărului! După săptămâni de pregătire, iată tot ce trebuie să știi pentru a-l trece cu succes. Ghid complet cu toate detaliile importante...
       </p>
-      <a href="#" class="read-more-btn" onclick="openArticle(3); return false;">Citește articolul →</a>
+      <button class="read-more-btn" data-article="3">Citește articolul →</button>
     </article>
 
     <hr class="article-divider" />
@@ -78,7 +78,7 @@ import WhatsAppButton from '../components/WhatsAppButton.astro';
       <p class="article-excerpt">
         Confuzia între categoriile B și BE este foarte comună. În acest ghid complet, vei înțelege exact diferențele și care este categoria potrivită pentru nevoile tale...
       </p>
-      <a href="#" class="read-more-btn" onclick="openArticle(4); return false;">Citește articolul →</a>
+      <button class="read-more-btn" data-article="4">Citește articolul →</button>
     </article>
 
     <hr class="article-divider" />
@@ -93,7 +93,7 @@ import WhatsAppButton from '../components/WhatsAppButton.astro';
       <p class="article-excerpt">
         Alegerea școlii de șoferi este una dintre cele mai importante decizii înainte de a obține permisul. O școală bună înseamnă diferența dintre un șofer pregătit și unul care abia trece examenul...
       </p>
-      <a href="#" class="read-more-btn" onclick="openArticle(5); return false;">Citește articolul →</a>
+      <button class="read-more-btn" data-article="5">Citește articolul →</button>
     </article>
 
     <hr class="article-divider" />
@@ -108,7 +108,7 @@ import WhatsAppButton from '../components/WhatsAppButton.astro';
       <p class="article-excerpt">
         Șoferii începători fac adesea aceleași greșeli. Iată cele mai comune și cum să le eviți pentru a deveni un șofer mai sigur și mai responsabil...
       </p>
-      <a href="#" class="read-more-btn" onclick="openArticle(6); return false;">Citește articolul →</a>
+      <button class="read-more-btn" data-article="6">Citește articolul →</button>
     </article>
 
     <!-- CTA Final -->
@@ -124,7 +124,7 @@ import WhatsAppButton from '../components/WhatsAppButton.astro';
 <!-- Article Modal -->
 <div id="articleModal" class="modal-overlay">
   <div class="modal-content-box">
-    <button class="modal-close-btn" onclick="closeArticle()">&times;</button>
+    <button class="modal-close-btn" id="closeModalBtn">&times;</button>
     <div id="modalArticleContent"></div>
   </div>
 </div>
@@ -231,6 +231,9 @@ import WhatsAppButton from '../components/WhatsAppButton.astro';
   padding: 12px 30px;
   border: 2px solid #dc2626;
   border-radius: 50px;
+  background: white;
+  cursor: pointer;
+  font-family: inherit;
 }
 
 .read-more-btn:hover {
@@ -454,7 +457,7 @@ import WhatsAppButton from '../components/WhatsAppButton.astro';
 }
 </style>
 
-<script>
+<script is:inline>
 // Articles data
 const articles = {
   1: {
@@ -729,17 +732,39 @@ function closeArticle() {
   document.body.style.overflow = 'auto';
 }
 
-// Close modal on Escape
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    closeArticle();
-  }
-});
+// Event listeners
+document.addEventListener('DOMContentLoaded', () => {
+  // Article buttons
+  document.querySelectorAll('.read-more-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const articleId = e.target.getAttribute('data-article');
+      if (articleId) {
+        openArticle(parseInt(articleId));
+      }
+    });
+  });
 
-// Close modal on outside click
-document.getElementById('articleModal').addEventListener('click', (e) => {
-  if (e.target.id === 'articleModal') {
-    closeArticle();
+  // Close button
+  const closeBtn = document.getElementById('closeModalBtn');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeArticle);
+  }
+
+  // Close on Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeArticle();
+    }
+  });
+
+  // Close on outside click
+  const modal = document.getElementById('articleModal');
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target.id === 'articleModal') {
+        closeArticle();
+      }
+    });
   }
 });
 </script>

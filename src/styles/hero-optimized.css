@@ -1,0 +1,114 @@
+/* ========== COMPACT OFFER BANNER ========== */
+.offer-compact {
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  padding: 20px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.offer-compact::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.1) 0%, transparent 70%);
+  animation: rotateGlow 15s linear infinite;
+}
+
+@keyframes rotateGlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.offer-compact-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.offer-compact-badge {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #7f1d1d;
+  font-size: 13px;
+  font-weight: 900;
+  padding: 6px 16px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  font-family: 'Montserrat', sans-serif;
+  box-shadow: 0 4px 15px rgba(251, 191, 36, 0.4);
+  animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.offer-compact-text {
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.offer-compact-text strong {
+  color: #fbbf24;
+  font-size: 22px;
+  font-weight: 900;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.offer-compact-btn {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #7f1d1d;
+  font-size: 16px;
+  font-weight: 900;
+  padding: 12px 30px;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(251, 191, 36, 0.4);
+  font-family: 'Montserrat', sans-serif;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.offer-compact-btn:hover {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(251, 191, 36, 0.6);
+}
+
+/* ========== MOBILE RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .offer-compact {
+    padding: 18px 15px;
+  }
+  
+  .offer-compact-content {
+    gap: 15px;
+  }
+  
+  .offer-compact-badge {
+    font-size: 12px;
+    padding: 5px 14px;
+  }
+  
+  .offer-compact-text {
+    font-size: 15px;
+  }
+  
+  .offer-compact-text strong {
+    font-size: 18px;
+  }
+  
+  .offer-compact-btn {
+    font-size: 15px;
+    padding: 10px 25px;
+    width: 100%;
+  }
+}

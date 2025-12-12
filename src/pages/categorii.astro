@@ -4,80 +4,193 @@ import TopBar from '../components/TopBar.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
+
+const categorii = [
+  {
+    id: 'b1',
+    name: 'Categoria B1',
+    title: 'Cvadricicluri',
+    description: 'Permis pentru cvadricicluri ușoare și ATV-uri - poți obține la 16 ani!',
+    icon: '🏍️',
+    minAge: '16 ani',
+    duration: '3-4 săptămâni',
+    vehicles: 'Cvadricicluri',
+    link: '/categorii/categoria-b1',
+    badge: 'De la 16 ani',
+    color: '#10b981',
+  },
+  {
+    id: 'b',
+    name: 'Categoria B',
+    title: 'Autoturisme',
+    description: 'Cel mai popular permis! Pentru autoturisme până la 3.5 tone și maxim 9 locuri.',
+    icon: '🚗',
+    minAge: '17 ani 9 luni',
+    duration: '4 săptămâni',
+    vehicles: 'Autoturisme',
+    link: '/categorii/categoria-b',
+    badge: 'Cel Mai Popular',
+    color: '#dc2626',
+  },
+  {
+    id: 'b-extins',
+    name: 'Categoria B Extins',
+    title: 'Rulote & Remorci (Cod 96)',
+    description: 'Tracționează rulote și remorci între 3.501-4.250 kg - FĂRĂ examen teoretic!',
+    icon: '🏕️',
+    minAge: '18 ani',
+    duration: '1-2 luni',
+    vehicles: 'Rulote Mari',
+    link: '/categorii/categoria-b-extins',
+    badge: 'COD 96',
+    color: '#7c3aed',
+  },
+  {
+    id: 'be',
+    name: 'Categoria BE',
+    title: 'Auto + Remorcă',
+    description: 'Extinde categoria B pentru a tracta remorci peste 750 kg și până la 7 tone.',
+    icon: '🚙',
+    minAge: '18 ani',
+    duration: '3-4 săptămâni',
+    vehicles: 'Auto + Remorcă',
+    link: '/categorii/categoria-be',
+    badge: 'Extensie B',
+    color: '#f59e0b',
+  },
+  {
+    id: 'c',
+    name: 'Categoria C',
+    title: 'Camioane',
+    description: 'Permis pentru camioane și vehicule grele peste 3.5 tone.',
+    icon: '🚛',
+    minAge: '18 ani',
+    duration: '6-7 săptămâni',
+    vehicles: 'Camioane',
+    link: '/categorii/categoria-c',
+    badge: 'Profesional',
+    color: '#2563eb',
+  },
+  {
+    id: 'ce',
+    name: 'Categoria CE',
+    title: 'TIR-uri',
+    description: 'Pentru conducerea ansamblurilor de camioane cu remorcă (TIR).',
+    icon: '🚚',
+    minAge: '18 ani',
+    duration: '2-3 luni',
+    vehicles: 'TIR-uri',
+    link: '/categorii/categoria-ce',
+    badge: 'Profesional',
+    color: '#7c3aed',
+  },
+  {
+    id: 'd',
+    name: 'Categoria D',
+    title: 'Autobuze',
+    description: 'Permis pentru autobuze și transport public de persoane.',
+    icon: '🚌',
+    minAge: '24 ani',
+    duration: '6-7 săptămâni',
+    vehicles: 'Autobuze',
+    link: '/categorii/categoria-d',
+    badge: 'Transport Public',
+    color: '#dc2626',
+  },
+];
 ---
 
-<MainLayout>
+<MainLayout pageClass="categorii-page">
+
 <TopBar />
 <Header />
 
-<!-- Hero Section -->
-<section class="categorii-hero">
+<!-- HERO CATEGORII -->
+<section class="hero-categorii">
   <div class="container">
-    <h1>🚗 Categorii Permis Auto</h1>
-    <p>Alege categoria potrivită pentru nevoile tale</p>
-  </div>
-</section>
-
-<!-- Grid Categorii -->
-<section class="categorii-grid-section">
-  <div class="container">
-    <div class="categorii-grid">
-      
-      <a href="/categorii/categoria-b" class="categoria-card">
-        <div class="categoria-icon">🚗</div>
-        <h3>Categoria B</h3>
-        <p>Autoturisme standard cu maximum 9 locuri</p>
-        <span class="see-more">Vezi detalii →</span>
-      </a>
-
-      <a href="/categorii/categoria-b1" class="categoria-card">
-        <div class="categoria-icon">🏍️</div>
-        <h3>Categoria B1</h3>
-        <p>Cvadricicluri ușoare și grele (16 ani)</p>
-        <span class="see-more">Vezi detalii →</span>
-      </a>
-
-      <a href="/categorii/categoria-be" class="categoria-card">
-        <div class="categoria-icon">🚙</div>
-        <h3>Categoria BE</h3>
-        <p>Autoturism cu remorcă peste 750 kg</p>
-        <span class="see-more">Vezi detalii →</span>
-      </a>
-
-      <a href="/categorii/categoria-c" class="categoria-card">
-        <div class="categoria-icon">🚚</div>
-        <h3>Categoria C</h3>
-        <p>Camioane și autovehicule grele</p>
-        <span class="see-more">Vezi detalii →</span>
-      </a>
-
-      <a href="/categorii/categoria-ce" class="categoria-card">
-        <div class="categoria-icon">🚛</div>
-        <h3>Categoria CE</h3>
-        <p>TIR-uri și ansambluri articulate</p>
-        <span class="see-more">Vezi detalii →</span>
-      </a>
-
-      <a href="/categorii/categoria-d" class="categoria-card">
-        <div class="categoria-icon">🚌</div>
-        <h3>Categoria D</h3>
-        <p>Autobuze și microbuze pentru persoane</p>
-        <span class="see-more">Vezi detalii →</span>
-      </a>
-
+    <div class="hero-categorii-content">
+      <h1>🚗 Toate Categoriile de Permis Auto</h1>
+      <p>Alege categoria potrivită pentru tine! De la cvadricicluri la TIR-uri.</p>
     </div>
   </div>
 </section>
 
-<!-- Info Section -->
-<section class="categorii-info">
+<!-- CATEGORII GRID -->
+<section class="categorii-section">
   <div class="container">
-    <div class="info-box">
-      <h2>🎓 Nu știi ce categorie să alegi?</h2>
-      <p>Suntem aici să te ajutăm! Contactează-ne pentru o consultație gratuită și îți vom recomanda categoria potrivită pentru nevoile tale.</p>
-      <div class="info-cta">
-        <a href="tel:0744420905" class="btn-info">📞 Sună: 0744 420 905</a>
-        <a href="/#contact" class="btn-info btn-secondary">✉️ Trimite Mesaj</a>
+    <div class="categorii-grid">
+      {categorii.map((cat) => (
+        <a href={cat.link} class="categoria-card" style={`border-top: 5px solid ${cat.color}`}>
+          <div class="categoria-badge" style={`background: ${cat.color}`}>
+            {cat.badge}
+          </div>
+          
+          <div class="categoria-icon-wrapper">
+            {cat.isImage ? (
+              <img 
+                src={cat.icon} 
+                alt={cat.name}
+                class="categoria-icon-image"
+                loading="lazy"
+                width="180"
+                height="180"
+              />
+            ) : (
+              <span class="categoria-icon">{cat.icon}</span>
+            )}
+          </div>
+
+          <div class="categoria-info">
+            <h2>{cat.name}</h2>
+            <h3>{cat.title}</h3>
+            <p>{cat.description}</p>
+
+            <div class="categoria-details">
+              <div class="detail-item">
+                <span class="detail-icon">🎯</span>
+                <div>
+                  <span class="detail-label">Vârstă minimă</span>
+                  <span class="detail-value">{cat.minAge}</span>
+                </div>
+              </div>
+
+              <div class="detail-item">
+                <span class="detail-icon">⏱️</span>
+                <div>
+                  <span class="detail-label">Durată</span>
+                  <span class="detail-value">{cat.duration}</span>
+                </div>
+              </div>
+
+              <div class="detail-item">
+                <span class="detail-icon">🚙</span>
+                <div>
+                  <span class="detail-label">Vehicule</span>
+                  <span class="detail-value">{cat.vehicles}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="categoria-cta">
+              <span class="cta-text">Vezi Detalii Complete</span>
+              <span class="cta-arrow">→</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-categorii">
+  <div class="container">
+    <div class="cta-content">
+      <h2>🤔 Nu știi ce categorie să alegi?</h2>
+      <p>Contactează-ne și te ajutăm să găsești categoria perfectă pentru nevoile tale!</p>
+      <div class="cta-buttons">
+        <a href="tel:0744420905" class="btn-cta btn-primary">📞 Sună: 0744 420 905</a>
+        <a href="/#contact" class="btn-cta btn-secondary">📧 Trimite Mesaj</a>
       </div>
     </div>
   </div>
@@ -89,245 +202,307 @@ import WhatsAppButton from '../components/WhatsAppButton.astro';
 </MainLayout>
 
 <style>
-@import '../styles/driving-school.css';
-
-.categorii-hero {
-  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+.hero-categorii {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
   color: white;
-  padding: 120px 20px 80px;
   text-align: center;
-  margin-top: 50px;
 }
 
-.categorii-hero h1 {
+.hero-categorii-content h1 {
   font-size: 48px;
   font-weight: 900;
-  margin-bottom: 15px;
-  font-family: 'Montserrat', sans-serif;
+  margin-bottom: 20px;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.3);
 }
 
-.categorii-hero p {
+.hero-categorii-content p {
   font-size: 20px;
-  opacity: 0.95;
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto;
 }
 
-/* Grid Categorii */
-.categorii-grid-section {
-  padding: 80px 20px;
-  background: white;
+.categorii-section {
+  padding: 80px 0;
+  background: #f8f9fa;
 }
 
 .container {
   max-width: 1200px;
   margin: 0 auto;
+  padding: 0 20px;
 }
 
 .categorii-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
   gap: 30px;
 }
 
 .categoria-card {
-  background: white;
-  border: 2px solid #e5e7eb;
-  border-radius: 20px;
-  padding: 50px 35px;
-  text-align: center;
-  transition: all 0.4s ease;
-  text-decoration: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  cursor: pointer;
   position: relative;
+  background: white;
+  border-radius: 20px;
+  padding: 35px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  color: inherit;
   overflow: hidden;
-}
-
-.categoria-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  background: linear-gradient(135deg, #dc2626, #b91c1c);
-  transform: scaleX(0);
-  transition: transform 0.4s ease;
-}
-
-.categoria-card:hover::before {
-  transform: scaleX(1);
 }
 
 .categoria-card:hover {
   transform: translateY(-12px);
-  border-color: #dc2626;
-  box-shadow: 0 20px 50px rgba(220,38,38,0.2);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+}
+
+.categoria-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 8px 18px;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.categoria-icon-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 25px;
+  min-height: 100px;
 }
 
 .categoria-icon {
-  font-size: 90px;
-  margin-bottom: 25px;
+  font-size: 80px;
+  display: block;
   transition: transform 0.4s ease;
+  filter: drop-shadow(0 4px 15px rgba(0,0,0,0.1));
 }
 
-.categoria-card:hover .categoria-icon {
-  transform: scale(1.1) rotate(5deg);
+.categoria-icon-image {
+  max-width: 180px;
+  height: auto;
+  display: block;
+  transition: transform 0.4s ease;
+  filter: drop-shadow(0 6px 20px rgba(0,0,0,0.15));
 }
 
-.categoria-card h3 {
+.categoria-card:hover .categoria-icon,
+.categoria-card:hover .categoria-icon-image {
+  transform: scale(1.2) rotate(5deg);
+}
+
+.categoria-info h2 {
   font-size: 26px;
   font-weight: 900;
   color: #1f2937;
-  margin-bottom: 15px;
-  font-family: 'Montserrat', sans-serif;
-}
-
-.categoria-card p {
-  font-size: 15px;
-  color: #6b7280;
-  line-height: 1.6;
-  margin-bottom: 20px;
-  min-height: 48px;
-}
-
-.see-more {
-  color: #dc2626;
-  font-weight: 700;
-  font-size: 16px;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: all 0.3s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.categoria-card:hover .see-more {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Info Section */
-.categorii-info {
-  padding: 80px 20px;
-  background: #f9fafb;
-}
-
-.info-box {
-  max-width: 800px;
-  margin: 0 auto;
+  margin-bottom: 8px;
   text-align: center;
-  background: white;
-  padding: 60px 50px;
-  border-radius: 24px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
 }
 
-.info-box h2 {
-  font-size: 32px;
-  font-weight: 900;
-  color: #1f2937;
-  margin-bottom: 20px;
-  font-family: 'Montserrat', sans-serif;
-}
-
-.info-box p {
+.categoria-info h3 {
   font-size: 17px;
+  font-weight: 600;
   color: #6b7280;
-  line-height: 1.7;
-  margin-bottom: 35px;
+  margin-bottom: 15px;
+  text-align: center;
 }
 
-.info-cta {
+.categoria-info p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #4b5563;
+  margin-bottom: 25px;
+  text-align: center;
+  min-height: 60px;
+}
+
+.categoria-details {
   display: flex;
-  gap: 15px;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 25px;
+  padding: 20px;
+  background: #f9fafb;
+  border-radius: 12px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.detail-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.detail-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.detail-label {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detail-value {
+  font-size: 15px;
+  color: #1f2937;
+  font-weight: 700;
+}
+
+.categoria-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 30px;
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: white;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  text-align: center;
+  cursor: pointer;
+}
+
+.categoria-card:hover .categoria-cta {
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
+}
+
+.cta-text {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.cta-arrow {
+  font-size: 22px;
+  transition: transform 0.3s ease;
+  font-weight: 900;
+}
+
+.categoria-card:hover .cta-arrow {
+  transform: translateX(6px);
+}
+
+.cta-categorii {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: white;
+  text-align: center;
+}
+
+.cta-content h2 {
+  font-size: 36px;
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+
+.cta-content p {
+  font-size: 18px;
+  margin-bottom: 30px;
+  opacity: 0.95;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 20px;
   justify-content: center;
   flex-wrap: wrap;
 }
 
-.btn-info {
-  padding: 18px 45px;
-  background: linear-gradient(135deg, #dc2626, #b91c1c);
-  color: white;
-  font-size: 17px;
-  font-weight: 700;
+.btn-cta {
+  padding: 18px 40px;
+  font-size: 18px;
+  font-weight: 800;
   border-radius: 50px;
   text-decoration: none;
-  box-shadow: 0 10px 30px rgba(220,38,38,0.3);
   transition: all 0.3s ease;
+  display: inline-block;
 }
 
-.btn-info:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 15px 40px rgba(220,38,38,0.4);
-}
-
-.btn-info.btn-secondary {
+.btn-primary {
   background: white;
-  color: #1f2937;
-  border: 2px solid #e5e7eb;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-}
-
-.btn-info.btn-secondary:hover {
-  border-color: #dc2626;
   color: #dc2626;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .categorii-hero {
-    padding: 100px 20px 60px;
-  }
+.btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(255,255,255,0.3);
+}
 
-  .categorii-hero h1 {
+.btn-secondary {
+  background: rgba(255,255,255,0.2);
+  color: white;
+  border: 2px solid white;
+}
+
+.btn-secondary:hover {
+  background: white;
+  color: #dc2626;
+  transform: translateY(-4px);
+}
+
+@media (max-width: 768px) {
+  .hero-categorii-content h1 {
     font-size: 32px;
   }
 
-  .categorii-hero p {
+  .hero-categorii-content p {
     font-size: 16px;
-  }
-
-  .categorii-grid-section {
-    padding: 60px 20px;
   }
 
   .categorii-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
   }
 
   .categoria-card {
-    padding: 40px 30px;
+    padding: 25px;
+  }
+
+  .categoria-info h2 {
+    font-size: 24px;
   }
 
   .categoria-icon {
     font-size: 70px;
   }
 
-  .categoria-card h3 {
-    font-size: 22px;
+  .categoria-icon-image {
+    max-width: 100px;
   }
 
-  .info-box {
-    padding: 40px 30px;
+  .cta-content h2 {
+    font-size: 28px;
   }
 
-  .info-box h2 {
-    font-size: 24px;
-  }
-
-  .info-cta {
+  .cta-buttons {
     flex-direction: column;
+    align-items: center;
   }
 
-  .btn-info {
+  .btn-cta {
     width: 100%;
+    max-width: 300px;
   }
 }
 </style>
-
 </MainLayout>

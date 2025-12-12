@@ -1,8 +1,7 @@
 # Dependencies
 node_modules/
-.pnpm-store/
 
-# Build output
+# Build outputs
 dist/
 .astro/
 
@@ -17,7 +16,7 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# OS
+# OS files
 .DS_Store
 Thumbs.db
 
@@ -26,18 +25,20 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
-*~
+
+# Backups
+*.backup
+*.bak
+*.tar.gz
+backups/
+backup-*/
 
 # Wrangler
 .wrangler/
-wrangler.toml
+.dev.vars
 
-# Backups
-backups/
-*.backup
-*.bak
-*.old
-*.tar.gz
+# Test files
+*.test.*
 
 # Temporary files
 *.tmp

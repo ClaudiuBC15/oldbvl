@@ -1,47 +1,58 @@
-# 🚗 START DRIVE BVL - Școala de Șoferi Suceava
+# 🚗 START DRIVE - Școală de Șoferi Suceava
 
-Site oficial pentru Școala de Șoferi START DRIVE BVL din Suceava.
+Site oficial al școlii de șoferi START DRIVE BVL din Suceava.
 
-## 🎯 Caracteristici
+## 🌟 Features
 
-- ✅ Design modern și responsive
+- ✅ Design modern & responsive
+- ✅ Temă specială de Crăciun 🎄
+- ✅ Galerie 500+ absolvenți
+- ✅ Testimoniale reale Google Reviews
+- ✅ Statistici animate
 - ✅ Optimizat pentru mobil
-- ✅ Temă specială de Crăciun
-- ✅ Integrare recenzii Google reale
-- ✅ Galerie cu 500+ absolvenți
-- ✅ Formular de contact
-- ✅ Informații despre toate categoriile de permis
-- ✅ WhatsApp button pentru contact rapid
-
-## 🛠️ Tehnologii
-
-- **Astro** - Framework modern static site
-- **TypeScript** - Type safety
-- **Tailwind CSS** - Styling
-- **Cloudflare Pages** - Hosting & CDN
+- ✅ Lazy loading imagini
+- ✅ WhatsApp integration
+- ✅ Contact forms
 
 ## 🚀 Deploy
 
-Site-ul este optimizat pentru deploy pe Cloudflare Pages.
+Site-ul este hostat pe **Cloudflare Pages**:
+- Production: https://bvlauto.pages.dev
 
-### Build local:
+## 🛠️ Tech Stack
+
+- **Framework:** Astro 5.x
+- **UI Components:** React + shadcn/ui
+- **Styling:** Tailwind CSS 4.x
+- **Hosting:** Cloudflare Pages
+- **APIs:** Google Reviews, Figma Integration
+
+## 📦 Development
+
 ```bash
+# Install dependencies
 npm install
-npm run build
-```
 
-### Development:
-```bash
+# Start dev server
 npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
 ```
 
-## 📞 Contact
+## 🔄 Deploy to Cloudflare
 
-**START DRIVE BVL**
-- 📍 Strada Mărăști, nr. 12, Suceava
-- 📞 0744 420 905
-- 🌐 [Google Reviews](https://maps.app.goo.gl/K6jAVu3kWrLt36ao2)
+```bash
+# Build
+npm run build
 
----
+# Deploy
+npx wrangler pages deploy dist --project-name=bvlauto --branch=main
+```
 
-© 2024 START DRIVE BVL - Școala de Șoferi Suceava
+## 📄 License
+
+© 2024 START DRIVE BVL Suceava. All rights reserved.
